@@ -12,7 +12,7 @@ Bajo el path `app\EventsData` esta ubicadas las clases que definen la data neces
 #### Elementos Base
 Existen los siguiente elementos base:
 * BaseEventData.php: Clase base abstracta desde la cual hacer extender las demás clases de data para eventos con métodos en común y reutilizables.
-* UserEventData.php: Clase base abstracta que extiende de `BaseEventData` y que esta destinada a ser extendida por las clases de data para eventos que cuenten con relación con la entidad de `Usuario` con un atributo comun para compartir.
+* UserEventData.php: Clase base abstracta que extiende de `BaseEventData` y que esta destinada a ser extendida por las clases de data para eventos que cuenten con relación con la entidad de `Usuario` con un atributo común para compartir.
 * EventDataInterface.php: Interface para hacer cumplir con el contrato por parte de cualquier clase de data para eventos.
 
 ### Eventos
@@ -20,7 +20,8 @@ Bajo el path `app\Events` esta ubicadas las clases que definen los eventos.
 
 #### Elementos Base
 * BaseQueuedEvent.php: Clase base abstracta desde la cual hacer extender las demás clases de eventos con métodos y atributos en común, reutilizables. Se encarga de obtener y setear los valores de `domain`, `datetime` y `locale`.
-
+A descarta la definición del método abstracto `broadcastAs` que en el flujo normal de laravel define el nombre del canal broadcast para propagar el evento, pero que por ahora en nuestro caso solo define el nombre estándar para darle al evento.
+* UserQueuedEvent.php: Clase base abstracta que extiende de `BaseQueuedEvent` y que esta destinada a ser extendida por las clases para eventos que cuenten con relación con la entidad de `Usuario`.
 
 
 
