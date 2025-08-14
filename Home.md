@@ -22,5 +22,10 @@ Bajo el path `app\Events` esta ubicadas las clases que definen los eventos.
 A descarta la definición del método abstracto `broadcastAs` que en el flujo normal de laravel define el nombre del canal broadcast para propagar el evento, pero que por ahora en nuestro caso solo define el nombre estándar para darle al evento.
 * UserQueuedEvent.php: Clase base abstracta que extiende de `BaseQueuedEvent` y que esta destinada a ser extendida por las clases para eventos que cuenten con relación con la entidad de `Usuario`.
 
+### Service Provider
+En el `app\Providers\EventServiceProvider.php` se definen los suscriptores que se utilizan y estan activos en el flujo de envió de eventos en el atributo `subscribe`.
+
+### Subscribers
+Se usan los suscriptores de eventos para poder aprovechar la naturaleza de esto y bajo una misma clase encapsular el trabajo hacia varios eventos que puedan llegara a tener sentido que convivan juntos. Estos están bajo el path `app\Listeners` y el sufijo `Subscriber`.
 
 
