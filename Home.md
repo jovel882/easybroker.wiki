@@ -200,7 +200,7 @@ Bajo el path `resources\assets\commons\js\event-bus\dtos\classes` se encuentran 
 * BaseDTO.js: Clase base que no se puede instanciar directamente y esta pensada para hacer extender las demás clases de dtos para eventos con métodos y atributos en común y reutilizables.
 
     * Se encarga de obtener y setear los valores para los atributos de:
-        * `validator`
+        * `validator`: Instancia de la clase [Validator](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/dtos/classes/Validator.js).
         * `timestamp`
         * `locale`
         * `whiteLabelDomain`
