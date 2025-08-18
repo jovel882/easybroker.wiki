@@ -32,3 +32,39 @@ Se usan los suscriptores de eventos para poder aprovechar la naturaleza de esto 
 En el path `app\Services\Shared\SendEvents` se encuentra la clase [Events.php](https://github.com/micasino/site/blob/master/app/Services/Shared/SendEvents/Events.php) que sirve como enum para:
 * Aloja todos los nombres de los eventos, usados por ejemplo en los métodos `broadcastAs` de las clases de los eventos.
 * Mapea estos nombres de eventos con su clase de evento correspondiente para poder ser registradas en los subcribers.
+
+### Eventos actuales.
+
+#### User
+
+##### UserFirstDepositEvent
+Acción de un nuevo usuario realizando su primer depósito exitoso en la plataforma.
+
+##### UserLoginEvent
+Acción de un usuario iniciando sesión en su cuenta.
+
+##### UserPasswordChangeEvent
+Acción de realizar cambio de contraseña, desde el panel de usuario sección Seguridad.
+
+##### UserRegistrationEvent
+Acción de realizar el registro exitoso.
+
+##### UserSessionAlertChangeEvent
+Acción de habilitar o deshabilitar Alertas de sesión. Desde el panel de usuario, sección Juego Responsable.
+
+##### UserSessionLimitChangeEvent
+Acción de activar límite de sesión y/o hacerlo mas restrictivo disminuyendo su valor, Desde el panel de usuario, sección Juego Responsable.
+
+##### UserSessionLimitChangeDelayedEvent
+Acción de aumentar el tiempo de límite de sesión y hacerlo menos restrictivo, Desde el panel de usuario, sección Juego Responsable. Se aplica con una espera o delay de 24 horas.
+
+##### UserSpendingLimitsChangeEvent
+Acción de aplicar un límite de gasto y/o hacerlo mas restrictivo disminuyendo su valor, desde el panel de usuario sección juego responsable.
+
+##### UserSpendingLimitsChangeDelayedEvent
+Acción de aumentar el límite de gasto y hacerlo menos restrictivo, desde el panel de usuario sección juego responsable. Se aplica con una espera o delay de 24 horas.
+
+
+## Eventos de Frontend.
+
+![Response.jpg](https://drive.google.com/uc?export=view&id=1G8QZ1GiUPf4P4Dsh07uWauyhxMFpP35o)
