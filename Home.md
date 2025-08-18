@@ -64,6 +64,52 @@ Acción de aplicar un límite de gasto y/o hacerlo mas restrictivo disminuyendo 
 ##### UserSpendingLimitsChangeDelayedEvent
 Acción de aumentar el límite de gasto y hacerlo menos restrictivo, desde el panel de usuario sección juego responsable. Se aplica con una espera o delay de 24 horas.
 
+##### UserUpdateEvent
+Acción de actualizar el perfil, desde el panel de usuario, sección Perfil.
+
+#### Casino
+
+##### CasinoBetEvent
+Acción de realizar una apuesta en casino slots. Esto implica seleccionar un juego, elegir un monto de apuesta y confirmar la apuesta.
+
+##### CasinoRefundEvent
+Acción o escenario donde una apuesta de casino es reembolsada al usuario.
+
+##### CasinoWinEvent
+Acción de obtener ganancia en un juego de casino slot.
+
+##### CasinoWinRollbackEvent
+Acción escenario donde una ganancia previamente otorgada en un juego de casino es revertida.
+
+#### LiveCasino
+
+##### LiveCasinoBetEvent
+Acción de realizar una apuesta en casino en vivo.
+
+##### LiveCasinoRefundEvent
+Acción o escenario donde una apuesta de casino en vivo es reembolsada al usuario.
+
+##### LiveCasinoWinEvent
+Acción de obtener ganancia en un juego de casino en vivo.
+
+#### PaymentMethods
+
+##### DepositEvent
+Acción de realizar un depósito y que sea exitoso.
+
+##### WithdrawalEvent
+Acción de solicitar un retiro.
+
+#### Racebook
+
+##### RacebookBetEvent
+Acción de realizar una apuesta en hipismo.
+
+##### RacebookRefundEvent
+Acción o escenario donde una apuesta en hipismo es reembolsada al usuario.
+
+##### RacebookWinEvent
+Acción de obtener ganancia en una apuesta de hipismo.
 
 ## Eventos de Frontend.
 
