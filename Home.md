@@ -111,6 +111,24 @@ Acción o escenario donde una apuesta en hipismo es reembolsada al usuario.
 ##### RacebookWinEvent
 Acción de obtener ganancia en una apuesta de hipismo.
 
+#### Sportsbook
+
+##### SportsbookBetEvent
+Acción de realizar una apuesta deportiva.
+
+##### SportsbookCashoutEvent
+Acción de realizar una apuesta y luego hacer cashout.
+
+##### SportsbookLossEvent
+Acción de realizar apuesta deportiva y perder.
+
+##### SportsbookRefundEvent
+Acción o escenario donde una apuesta deportiva es reembolsada al usuario.
+
+##### SportsbookWinEvent
+Acción de realizar una apuesta deportiva y ganar.
+
+
 ## Eventos de Frontend.
 
 ![Response.jpg](https://drive.google.com/uc?export=view&id=1G8QZ1GiUPf4P4Dsh07uWauyhxMFpP35o)
