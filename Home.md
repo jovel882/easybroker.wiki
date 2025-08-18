@@ -18,8 +18,12 @@ Bajo el path `app\EventsData` esta ubicadas las clases que definen la data neces
 Bajo el path `app\Events` esta ubicadas las clases que definen los eventos.
 
 #### Elementos Base
-* BaseQueuedEvent.php: Clase base abstracta desde la cual hacer extender las demás clases de eventos con métodos y atributos en común, reutilizables. Se encarga de obtener y setear los valores de `domain`, `datetime` y `locale`.
-A descarta la definición del método abstracto `broadcastAs` que en el flujo normal de laravel define el nombre del canal broadcast para propagar el evento, pero que por ahora en nuestro caso solo define el nombre estándar para darle al evento.
+* BaseQueuedEvent.php: Clase base abstracta desde la cual hacer extender las demás clases de eventos con métodos y atributos en común, reutilizables.
+    * Se encarga de obtener y setear los valores a los atributos de:
+        * `domain`
+        * `datetime`
+        * `locale`
+    * A descarta la definición del método abstracto `broadcastAs` que en el flujo normal de laravel define el nombre del canal broadcast para propagar el evento, pero que por ahora en nuestro caso solo define el nombre estándar para darle al evento.
 * UserQueuedEvent.php: Clase base abstracta que extiende de `BaseQueuedEvent` y que esta destinada a ser extendida por las clases para eventos que cuenten con relación con la entidad de `Usuario`.
 
 ### Service Provider
@@ -181,5 +185,28 @@ Acción de realizar una apuesta deportiva y ganar.
 ![SportsbookWinEvent.jpg](https://drive.google.com/uc?export=view&id=1juvVXX5sioFBJlbL6g0-S91k4gCWYsDu)
 
 ## Eventos de Frontend.
+Son lo eventos gestionados en el Frontend con la arquitectura basada en un Bus de eventos para su propagación y gestión.
 
 ![Response.jpg](https://drive.google.com/uc?export=view&id=1G8QZ1GiUPf4P4Dsh07uWauyhxMFpP35o)
+
+Las partes mas relevantes son:
+
+### DTOS para eventos.
+Bajo el path `resources\assets\commons\js\event-bus\dtos` están ubicadas las clases que definen la data necesaria para despachar los eventos.
+
+#### Elementos Base
+Bajo el path `resources\assets\commons\js\event-bus\dtos\classes` se encuentran las clases base para ser extendidas y reutilizar funcionalidades.
+
+* BaseDTO.js: Clase base que no se puede instanciar directamente y esta pensada para hacer extender las demás clases de dtos para eventos con métodos y atributos en común y reutilizables.
+
+    * Se encarga de obtener y setear los valores para los atributos de:
+        * `validator`
+        * `timestamp`
+        * `locale`
+        * `whiteLabelDomain`
+        * `timezone`
+        * `url`
+        * `ip`
+        * `navigator`
+        * `screen`
+        * `window`
