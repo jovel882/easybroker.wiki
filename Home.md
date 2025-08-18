@@ -28,4 +28,7 @@ En el `app\Providers\EventServiceProvider.php` se definen los suscriptores que s
 ### Subscribers
 Se usan los suscriptores de eventos para poder aprovechar la naturaleza de esto y bajo una misma clase encapsular el trabajo hacia varios eventos que puedan llegara a tener sentido que convivan juntos. Estos están bajo el path `app\Listeners` y el sufijo `Subscriber`.
 
-
+### Enum
+En el path `app\Services\Shared\SendEvents` se encuentra la clase [Events.php](https://github.com/micasino/site/blob/master/app/Services/Shared/SendEvents/Events.php) que sirve como enum para:
+* Aloja todos los nombres de los eventos, usados por ejemplo en los métodos `broadcastAs` de las clases de los eventos.
+* Mapea estos nombres de eventos con su clase de evento correspondiente para poder ser registradas en los subcribers.
