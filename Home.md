@@ -67,33 +67,51 @@ Acción de realizar el registro exitoso.
 Acción de habilitar o deshabilitar Alertas de sesión. Desde el panel de usuario, sección Juego Responsable.
 
 ![UserSessionAlertChangeEvent.jpg](https://drive.google.com/uc?export=view&id=1Aci6sex9X4cD8LoVsyPNZzeeeSmnP3s-)
-![UserSessionAlertChangeEvent.jpg](https://drive.google.com/uc?export=view&id=1z2hWQL31KfNY3WwDaLI2zLUTr2-5AdCh)
+![UserSessionAlertChangeEvent2.jpg](https://drive.google.com/uc?export=view&id=1z2hWQL31KfNY3WwDaLI2zLUTr2-5AdCh)
 
 ##### UserSessionLimitChangeEvent
 Acción de activar límite de sesión y/o hacerlo mas restrictivo disminuyendo su valor, Desde el panel de usuario, sección Juego Responsable.
 
+![UserSessionLimitChangeEvent.jpg](https://drive.google.com/uc?export=view&id=1zAdeKKE5aoU9HtaKjsJ9yt58UIDIa-h6)
+![UserSessionLimitChangeEvent2.jpg](https://drive.google.com/uc?export=view&id=1ox0Boq5a38OHWs7_kbMZPkYvGWHFocqp)
+
+
 ##### UserSessionLimitChangeDelayedEvent
 Acción de aumentar el tiempo de límite de sesión y hacerlo menos restrictivo, Desde el panel de usuario, sección Juego Responsable. Se aplica con una espera o delay de 24 horas.
+
+![UserSessionLimitChangeDelayedEvent.jpg](https://drive.google.com/uc?export=view&id=1yT_3E-8v1BYe9tgQb8-H2UxkAEOZL6lE)
 
 ##### UserSpendingLimitsChangeEvent
 Acción de aplicar un límite de gasto y/o hacerlo mas restrictivo disminuyendo su valor, desde el panel de usuario sección juego responsable.
 
+![UserSpendingLimitsChangeEvent.jpg](https://drive.google.com/uc?export=view&id=10e91N5bYYQAo5GTatuP4pcgh4dXpSoMU)
+![UserSpendingLimitsChangeEvent2.jpg](https://drive.google.com/uc?export=view&id=1KPOROmXH9_WzTyWfht2JMFkNwP7_ZROc)
+
 ##### UserSpendingLimitsChangeDelayedEvent
 Acción de aumentar el límite de gasto y hacerlo menos restrictivo, desde el panel de usuario sección juego responsable. Se aplica con una espera o delay de 24 horas.
 
+![UserSpendingLimitsChangeDelayedEvent.jpg](https://drive.google.com/uc?export=view&id=1laU56samyi4ia0Of6T8JFEnkegWVn8eG)
+
 ##### UserUpdateEvent
 Acción de actualizar el perfil, desde el panel de usuario, sección Perfil.
+
+![UserUpdateEvent.jpg](https://drive.google.com/uc?export=view&id=1Ta619QPuPitUPKPy3uwr2-00bx8WYChf)
 
 #### Casino
 
 ##### CasinoBetEvent
 Acción de realizar una apuesta en casino slots. Esto implica seleccionar un juego, elegir un monto de apuesta y confirmar la apuesta.
 
+![CasinoBetEvent.jpg](https://drive.google.com/uc?export=view&id=19CyHS6TTtWvSmE6AaZrZoKOxhYQ_vCc3)
+![CasinoBetEvent2.jpg](https://drive.google.com/uc?export=view&id=1y-OOHyntZHhHuEx1pnng1wgORnSzKC9w)
+
 ##### CasinoRefundEvent
 Acción o escenario donde una apuesta de casino es reembolsada al usuario.
 
 ##### CasinoWinEvent
 Acción de obtener ganancia en un juego de casino slot.
+
+![CasinoWinEvent.jpg](https://drive.google.com/uc?export=view&id=1RweOjN29-WYYqqmEORQG3elMNsL3gt0p)
 
 ##### CasinoWinRollbackEvent
 Acción escenario donde una ganancia previamente otorgada en un juego de casino es revertida.
@@ -114,8 +132,14 @@ Acción de obtener ganancia en un juego de casino en vivo.
 ##### DepositEvent
 Acción de realizar un depósito y que sea exitoso.
 
+![DepositEvent.jpg](https://drive.google.com/uc?export=view&id=1o8Uv9Fcpf9rHVFTgq6I00UxMDR3G56oe)
+![DepositEvent2.jpg](https://drive.google.com/uc?export=view&id=1baa1NnVqsqvvBYOZ6t-bGZtaBUnPRwYX)
+
 ##### WithdrawalEvent
 Acción de solicitar un retiro.
+
+![WithdrawalEvent.jpg](https://drive.google.com/uc?export=view&id=1YrgdlxQLAZKcXwukl6nYAJjEo2N8AJKg)
+![WithdrawalEvent2.jpg](https://drive.google.com/uc?export=view&id=1tbtktRXhnu_ZuYiYbP3KeJ9pzeKeN7ji)
 
 #### Racebook
 
@@ -133,11 +157,20 @@ Acción de obtener ganancia en una apuesta de hipismo.
 ##### SportsbookBetEvent
 Acción de realizar una apuesta deportiva.
 
+![SportsbookBetEvent.jpg](https://drive.google.com/uc?export=view&id=1-ZtQKsn_XUk--c3731r_w-ZsXTCLOxL2)
+
 ##### SportsbookCashoutEvent
 Acción de realizar una apuesta y luego hacer cashout.
 
+![SportsbookCashoutEvent.jpg](https://drive.google.com/uc?export=view&id=1zVl8on9cmOIQg22VKdOc_sXWFi0iu3HA)
+![SportsbookCashoutEvent2.jpg](https://drive.google.com/uc?export=view&id=1My0hA_Cw2jz_74Xdc2PGryCzFnTVw887)
+![SportsbookCashoutEvent3.jpg](https://drive.google.com/uc?export=view&id=1PdXzDfs9sBeN7Pf1zBK9MgUBXz1hqYXO)
+
 ##### SportsbookLossEvent
 Acción de realizar apuesta deportiva y perder.
+
+![SportsbookLossEvent.jpg](https://drive.google.com/uc?export=view&id=1KjffFFO-4xfcjvxzenZmT5rOdTEw5YXs)
+![SportsbookLossEvent2.jpg](https://drive.google.com/uc?export=view&id=13XlRIog8bYFvwfMM2XeMGsDt_edfZ8HW)
 
 ##### SportsbookRefundEvent
 Acción o escenario donde una apuesta deportiva es reembolsada al usuario.
@@ -145,6 +178,7 @@ Acción o escenario donde una apuesta deportiva es reembolsada al usuario.
 ##### SportsbookWinEvent
 Acción de realizar una apuesta deportiva y ganar.
 
+![SportsbookWinEvent.jpg](https://drive.google.com/uc?export=view&id=1juvVXX5sioFBJlbL6g0-S91k4gCWYsDu)
 
 ## Eventos de Frontend.
 
