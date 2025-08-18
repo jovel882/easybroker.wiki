@@ -197,7 +197,7 @@ Bajo el path `resources\assets\commons\js\event-bus\dtos` están ubicadas las cl
 #### Elementos Base
 Bajo el path `resources\assets\commons\js\event-bus\dtos\classes` se encuentran las clases base para ser extendidas y reutilizar funcionalidades.
 
-* BaseDTO.js: Clase base que no se puede instanciar directamente y esta pensada para hacer extender las demás clases de dtos para eventos con métodos y atributos en común y reutilizables.
+* BaseDTO.js: Clase base que no se puede instanciar directamente y esta pensada para hacer extender las demás clases DTOS para eventos con métodos y atributos en común y reutilizables.
 
     * Se encarga de obtener y setear los valores para los atributos de:
         * `validator`: Instancia de la clase [Validator](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/dtos/classes/Validator.js).
@@ -210,3 +210,7 @@ Bajo el path `resources\assets\commons\js\event-bus\dtos\classes` se encuentran 
         * `navigator`
         * `screen`
         * `window`
+* UserBaseDTO.js: Clase base que no se puede instanciar directamente que extiende de `BaseDTO` y que esta destinada a ser extendida por las clases DTOS para eventos que cuenten con relación con la entidad de `Usuario` con un atributo común para compartir.
+
+* Validator.js: Clase métodos para realizar validaciones comunes y reutilizables.
+
