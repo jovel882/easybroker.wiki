@@ -40,17 +40,34 @@ En el path `app\Services\Shared\SendEvents` se encuentra la clase [Events.php](h
 ##### UserFirstDepositEvent
 Acción de un nuevo usuario realizando su primer depósito exitoso en la plataforma.
 
+![UserFirstDepositEvent.jpg](https://drive.google.com/uc?export=view&id=1UFWJWJvRTO0wJ8VZwtUrvltIyX_UWINF)
+![UserFirstDepositEvent2.jpg](https://drive.google.com/uc?export=view&id=10Xulv_xJgi6R_rZkFv_-ZFFyVFvtf8BR)
+![UserFirstDepositEvent3.jpg](https://drive.google.com/uc?export=view&id=1_uHJx1X3r67Q-fbC2cTc0UkMzZY1FBcg)
+![UserFirstDepositEvent4.jpg](https://drive.google.com/uc?export=view&id=1MoEULJsvVgZJD1pWM33PWz1GPyo3oN3i)
+
 ##### UserLoginEvent
 Acción de un usuario iniciando sesión en su cuenta.
+
+![UserLoginEvent.jpg](https://drive.google.com/uc?export=view&id=1d1yMf-P9pe6QilyFOd6W_Gde01ZqAGSc)
 
 ##### UserPasswordChangeEvent
 Acción de realizar cambio de contraseña, desde el panel de usuario sección Seguridad.
 
+![UserPasswordChangeEvent.jpg](https://drive.google.com/uc?export=view&id=15IJuWK5bwxKv5ja0h7WCU5MOVFJrcNMl)
+![UserPasswordChangeEvent2.jpg](https://drive.google.com/uc?export=view&id=1L05KtRG_sxqiPkuDJXNN5xZbI1SMFdn-)
+
 ##### UserRegistrationEvent
 Acción de realizar el registro exitoso.
 
+![UserRegistrationEvent.jpg](https://drive.google.com/uc?export=view&id=1yTPz8exWwGTOUzzdum2AJmVV-r6tBuwT)
+![UserRegistrationEvent2.jpg](https://drive.google.com/uc?export=view&id=1BGP8iJD3t-3hZMUu_SbvD_Bq73x0WeLi)
+![UserRegistrationEvent3.jpg](https://drive.google.com/uc?export=view&id=1_dLXjBMfof2WZaadh4BCzJfABVcyjHyc)
+
 ##### UserSessionAlertChangeEvent
 Acción de habilitar o deshabilitar Alertas de sesión. Desde el panel de usuario, sección Juego Responsable.
+
+![UserSessionAlertChangeEvent.jpg](https://drive.google.com/uc?export=view&id=1Aci6sex9X4cD8LoVsyPNZzeeeSmnP3s-)
+![UserSessionAlertChangeEvent.jpg](https://drive.google.com/uc?export=view&id=1z2hWQL31KfNY3WwDaLI2zLUTr2-5AdCh)
 
 ##### UserSessionLimitChangeEvent
 Acción de activar límite de sesión y/o hacerlo mas restrictivo disminuyendo su valor, Desde el panel de usuario, sección Juego Responsable.
