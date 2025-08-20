@@ -194,6 +194,8 @@ Las partes mas relevantes son:
 ### DTOS para eventos.
 Bajo el path `resources\assets\commons\js\event-bus\dtos` están ubicadas las clases que definen la data necesaria para despachar los eventos.
 
+> :bulb: Todos los archivos `.js` que estén en la raíz de este folder se registraran automáticamente como objetos instanciables dentro de `window.FrontEventsDTOS` quedando disponibles a nivel global del navegador y bajo el key definido en cada clase en el atributo estático `dtoName`.<br><br>Ej: `new FrontEventsDTOS.Pages()` creara una instancia del PagesDTO.
+
 #### Elementos Base
 Bajo el path `resources\assets\commons\js\event-bus\dtos\classes` se encuentran las clases base para ser extendidas y reutilizar funcionalidades.
 
@@ -212,5 +214,9 @@ Bajo el path `resources\assets\commons\js\event-bus\dtos\classes` se encuentran 
         * `window`
 * UserBaseDTO.js: Clase base que no se puede instanciar directamente que extiende de `BaseDTO` y que esta destinada a ser extendida por las clases DTOS para eventos que cuenten con relación con la entidad de `Usuario` con un atributo común para compartir.
 
-* Validator.js: Clase métodos para realizar validaciones comunes y reutilizables.
+* Validator.js: Clase con métodos para realizar validaciones comunes y reutilizables.
+
+* AmountCurrency.js: Clase atributos para representar monto y moneda.
+
+* Provider.js: Clase con atributos para representar un proveedor.
 
