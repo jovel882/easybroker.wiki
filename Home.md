@@ -220,3 +220,18 @@ Bajo el path `resources\assets\commons\js\event-bus\dtos\classes` se encuentran 
 
 * Provider.js: Clase con atributos para representar un proveedor.
 
+
+### Eventos.
+Bajo el path `resources\assets\commons\js\event-bus\events` están ubicadas las clases que definen los eventos.
+
+> :bulb: Cada clase recibe un DTO en su constructor y este se encarga de validar que coincida con el tipo definido por cada evento.
+
+> :bulb: Todos los archivos `.js` que estén en la raíz de este folder se registraran automáticamente como objetos instanciables dentro de `window.FrontEvents` quedando disponibles a nivel global del navegador y bajo el key definido en cada clase en el atributo estático `eventName`.<br><br>Ej: `new FrontEvents.LandingPage(new FrontEventsDTOS.Pages())` creara una instancia del evento LandingPage.<br><br>Además cada `eventName` de cada clase se sumara en el arreglo de `window.FrontEventsEnabled` quedando disponibles a nivel global del navegador para validar si determinado evento esta disponible.
+
+
+#### Elementos Base
+Bajo el path `resources\assets\commons\js\event-bus\events\classes` se encuentran las clases base para ser extendidas y reutilizar funcionalidades.
+
+* BaseEvent.js: Clase base que no se puede instanciar directamente y esta pensada para hacer extender las demás clases para eventos con métodos y atributos en común y reutilizables.
+
+    * Recibe en su constructor el DTO y una clase para validar si efectivamente el DTO es una instancia de dicha clase.
