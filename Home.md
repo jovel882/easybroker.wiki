@@ -19,7 +19,7 @@ Bajo el path `app\EventsData` esta ubicadas las clases que definen la data neces
 ##### CaptainUp
 
 ###### CaptainUpData
-Clase para envolver la data de los eventos y sumarle la configuración del proveedor en el [CaptainUpSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/CaptainUpSubscriber.php).
+Clase que extiende de [UserEventData](https://github.com/micasino/site/blob/master/app/EventsData/UserEventData.php) se usa para envolver la data de los eventos y sumarle la configuración del proveedor en el [CaptainUpSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/CaptainUpSubscriber.php).
 
 * Data
     * [UserEventData](https://github.com/micasino/site/blob/master/app/EventsData/UserEventData.php) `baseEventData`
@@ -85,6 +85,33 @@ Clase con la data necesaria para los eventos de `LiveCasino` que extienden de la
     * **_?string_** `seatId`
     * **_bool_** `free`
     * **_?object_** `walletResponse`
+##### Optimove
+
+###### OptimoveData
+Clase que extiende de [UserEventData](https://github.com/micasino/site/blob/master/app/EventsData/UserEventData.php) se usa para envolver la data de los eventos y sumarle la configuración del proveedor en el [OptimoveSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/OptimoveSubscriber.php).
+
+* Data
+    * [UserEventData](https://github.com/micasino/site/blob/master/app/EventsData/UserEventData.php) `baseEventData`
+    * [Configuration](https://github.com/micasino/site/blob/master/app/Services/Optimove/SendEvent/Configuration.php) `config`
+
+###### UserSessionAlertChangeEventData
+Clase que extiende de la original [UserSessionAlertChangeEventData](https://github.com/micasino/site/blob/master/app/EventsData/User/UserSessionAlertChangeEventData.php) y se usa para sobrescribir la data de este evento y sumarle la configuración del proveedor en el [OptimoveSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/OptimoveSubscriber.php).
+
+* Data
+    * [OptimoveData](https://github.com/micasino/site/blob/master/app/EventsData/Optimove/OptimoveData.php) `optimoveData`
+
+###### UserSessionLimitChangeEventData
+Clase que extiende de la original [UserSessionLimitChangeEventData](https://github.com/micasino/site/blob/master/app/EventsData/User/UserSessionLimitChangeEventData.php) y se usa para sobrescribir la data de este evento y sumarle la configuración del proveedor en el [OptimoveSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/OptimoveSubscriber.php).
+
+* Data
+    * [OptimoveData](https://github.com/micasino/site/blob/master/app/EventsData/Optimove/OptimoveData.php) `optimoveData`
+
+###### UserSpendingLimitsChangeEventData
+Clase que extiende de la original [UserSpendingLimitsChangeEventData](https://github.com/micasino/site/blob/master/app/EventsData/User/UserSpendingLimitsChangeEventData.php) y se usa para sobrescribir la data de este evento y sumarle la configuración del proveedor en el [OptimoveSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/OptimoveSubscriber.php).
+
+* Data
+    * [OptimoveData](https://github.com/micasino/site/blob/master/app/EventsData/Optimove/OptimoveData.php) `optimoveData`
+
 ### Eventos
 Bajo el path `app\Events` esta ubicadas las clases que definen los eventos.
 
