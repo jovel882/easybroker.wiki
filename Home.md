@@ -50,11 +50,41 @@ Clase con la data necesaria para los eventos de `Casino` que extienden de la cla
 
 * Eventos
     * [CasinoBetEvent](https://github.com/micasino/site/blob/master/app/Events/Casino/CasinoBetEvent.php)
-
+    * [CasinoRefundEvent](https://github.com/micasino/site/blob/master/app/Events/Casino/CasinoRefundEvent.php)
+    * [CasinoWinEvent](https://github.com/micasino/site/blob/master/app/Events/Casino/CasinoWinEvent.php)
+    * [CasinoWinRollbackEvent](https://github.com/micasino/site/blob/master/app/Events/Casino/CasinoWinRollbackEvent.php)
 * Data
-    * [UserEventData](https://github.com/micasino/site/blob/master/app/EventsData/UserEventData.php) `baseEventData`
-    * [Configuration](https://github.com/micasino/site/blob/master/app/Services/CaptainUp/Dtos/Configuration.php) `config`
+    * [UserEventData](https://github.com/micasino/site/blob/master/app/EventsData/UserEventData.php) `userData`
+    * **_float_** `amount`
+    * **_string_** `currency`
+    * **_int_** `providerId`
+    * **_string_** `providerTransaction`
+    * **_?string_** `roundId`
+    * **_int_** `gameId`
+    * **_bool_** `free`
+    * **_?object_** `walletResponse`
 
+##### LiveCasino
+
+###### LiveCasinoEventData
+Clase con la data necesaria para los eventos de `LiveCasino` que extienden de la clase base [LiveCasinoEvent](https://github.com/micasino/site/blob/master/app/Events/LiveCasino/LiveCasinoEvent.php).
+
+* Eventos
+    * [LiveCasinoBetEvent](https://github.com/micasino/site/blob/master/app/Events/LiveCasino/LiveCasinoBetEvent.php)
+    * [LiveCasinoRefundEvent](https://github.com/micasino/site/blob/master/app/Events/LiveCasino/LiveCasinoRefundEvent.php)
+    * [LiveCasinoWinEvent](https://github.com/micasino/site/blob/master/app/Events/LiveCasino/LiveCasinoWinEvent.php)
+* Data
+    * [UserEventData](https://github.com/micasino/site/blob/master/app/EventsData/UserEventData.php) `userData`
+    * **_float_** `amount`
+    * **_string_** `currency`
+    * **_int_** `providerId`
+    * **_string_** `providerTransaction`
+    * **_string_** `roundId`
+    * **_string_** `gameId`
+    * **_?string_** `tableId`
+    * **_?string_** `seatId`
+    * **_bool_** `free`
+    * **_?object_** `walletResponse`
 ### Eventos
 Bajo el path `app\Events` esta ubicadas las clases que definen los eventos.
 
