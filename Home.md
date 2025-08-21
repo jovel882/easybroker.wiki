@@ -451,6 +451,155 @@ Bajo el path `resources\assets\commons\js\event-bus\dtos\classes` se encuentran 
 
 > :bulb: Todos los archivos `.js` que estén en la raíz de este folder se registraran automáticamente como objetos instanciables dentro de `window.FrontEventsDTOS` quedando disponibles a nivel global del navegador y bajo el key definido en cada clase en el atributo estático `dtoName`.<br><br>Ej: `new FrontEventsDTOS.Pages()` creara una instancia del PagesDTO.
 
+> :bulb: Todas estas clases extienden de `BaseDTO` o `UserBaseDTO` que a su vez extiende de `BaseDTO` y por ende cuentan con los atributos y métodos definidos en estas clases base.
+
+##### AuthenticationSuccessDTO
+Clase con la data necesaria para los eventos:
+
+* Eventos
+    * [LoginFrontSuccess](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/LoginFrontSuccess.js)
+    * [RegisterFrontSuccess](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/RegisterFrontSuccess.js)
+* Data
+    * **_string_** `userIdEncrypted`
+* dtoName
+    * `AuthenticationSuccess`
+##### AutoLockDTO
+Clase con la data necesaria para el evento [AutoLock](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/AutoLock.js).
+
+* Data
+    * **_int_** `userId`
+    * **_string_** `userIdEncrypted`
+    * **_int_** `months`
+    * **_string_** `reason`
+
+* dtoName
+    * `AutoLock`
+##### AutoLockFrontDTO
+Clase con la data necesaria para el evento [AutoLockFront](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/AutoLockFront.js).
+
+* dtoName
+    * `AutoLockFront`
+##### CasinoDTO
+Clase con la data necesaria para el evento [CasinoBet](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/CasinoBet.js).
+
+* Data
+    * **_int_** `userId`
+    * **_string_** `userIdEncrypted`
+    * **_float_** `amount`
+    * **_string_** `currency`
+    * **_int_** `providerId`
+    * **_string_** `providerTransaction`
+    * **_string_** `roundId`
+    * **_int_** `gameId`
+    * **_boolean_** `free`
+* dtoName
+    * `Casino`
+##### DepositFrontDTO
+Clase con la data necesaria para el evento [DepositFront](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/DepositFront.js).
+
+* Data
+    * **_string_** `userIdEncrypted`
+    * **_float_** `amount`
+    * **_string_** `currency`
+* dtoName
+    * `DepositFront`
+##### LiveCasinoDTO
+Clase con la data necesaria para el evento [LiveCasinoBet](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/LiveCasinoBet.js).
+
+* Data
+    * **_int_** `userId`
+    * **_string_** `userIdEncrypted`
+    * **_float_** `amount`
+    * **_string_** `currency`
+    * **_int_** `providerId`
+    * **_string_** `providerTransaction`
+    * **_string_** `roundId`
+    * **_string_** `gameId`
+    * **_string_** `tableId`
+    * **_string_** `seatId`
+    * **_boolean_** `free`
+* dtoName
+    * `LiveCasino`
+##### LoginSuccessDTO
+Clase con la data necesaria para el evento [LoginSuccess](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/LoginSuccess.js).
+
+* Data
+    * **_int_** `userId`
+    * **_string_** `userIdEncrypted`
+* dtoName
+    * `LoginSuccess`
+##### PagesDTO
+Clase con la data necesaria para los eventos:
+
+* Eventos
+    * [Home](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/Home.js)
+    * [LandingPage](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/LandingPage.js)
+    * [OptOutCookies](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/OptOutCookies.js)
+* dtoName
+    * `Pages`
+##### PaymentMethodsDTO
+Clase con la data necesaria para el evento [PaymentMethodsDeposit](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/PaymentMethodsDeposit.js).
+
+* Data
+    * **_int_** `userId`
+    * **_string_** `userIdEncrypted`
+    * **_float_** `amount`
+    * **_string_** `currency`
+    * **_int_** `paymentMethodId`
+    * **_int_** `transactionId`
+* dtoName
+    * `PaymentMethods`
+##### RacebookDTO
+Clase con la data necesaria para el evento [RacebookBet](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/RacebookBet.js).
+
+* Data
+    * **_int_** `userId`
+    * **_string_** `userIdEncrypted`
+    * **_float_** `amount`
+    * **_string_** `currency`
+    * **_int_** `providerId`
+    * **_string_** `providerTransaction`
+* dtoName
+    * `Racebook`
+##### RegisterStartDTO
+Clase con la data necesaria para el evento [RegisterStart](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/RegisterStart.js).
+
+* Data
+    * **_boolean_** `isModal`
+* dtoName
+    * `RegisterStart`
+##### RegisterSuccessDTO
+Clase con la data necesaria para el evento [RegisterSuccess](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/RegisterSuccess.js).
+
+* Data
+    * **_int_** `userId`
+    * **_string_** `userIdEncrypted`
+    * **_int_** `timestamp`
+* dtoName
+    * `RegisterSuccess`
+##### SportsbookDTO
+Clase con la data necesaria para el evento [SportsbookBet](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/SportsbookBet.js).
+
+* Data
+    * **_int_** `userId`
+    * **_string_** `userIdEncrypted`
+    * **_float_** `amount`
+    * **_string_** `currency`
+    * **_int_** `providerId`
+    * **_string_** `providerTransaction`
+* dtoName
+    * `Sportsbook`
+##### UserFirstDepositDTO
+Clase con la data necesaria para el evento [UserFirstDeposit](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/UserFirstDeposit.js).
+
+* Data
+    * **_int_** `userId`
+    * **_string_** `userIdEncrypted`
+    * **_float_** `amount`
+    * **_string_** `currency`
+    * **_int_** `providerId`
+* dtoName
+    * `UserFirstDeposit`
 ### Eventos.
 Bajo el path `resources\assets\commons\js\event-bus\events` están ubicadas las clases que definen los eventos.
 
