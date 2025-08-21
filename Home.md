@@ -16,6 +16,8 @@ Bajo el path `app\EventsData` esta ubicadas las clases que definen la data neces
 
 #### Clases
 
+> :bulb: Todas estas clases extienden de `UserEventData` que a su vez extiende de `BaseEventData` y por ende cuentan con los atributos y métodos definidos en estas clases base.
+
 ##### CaptainUp
 
 ###### CaptainUpData
@@ -257,6 +259,8 @@ En el path `app\Services\Shared\SendEvents` se encuentra la clase [Events.php](h
 
 ### Eventos actuales.
 
+> :bulb: Todas estas clases extienden de `UserQueuedEvent` que a su vez extiende de `BaseQueuedEvent` y por ende cuentan con los atributos y métodos definidos en estas clases base.
+
 #### User
 
 ##### UserAutoLockEvent
@@ -419,8 +423,6 @@ Las partes mas relevantes son:
 ### DTOS para eventos.
 Bajo el path `resources\assets\commons\js\event-bus\dtos` están ubicadas las clases que definen la data necesaria para despachar los eventos.
 
-> :bulb: Todos los archivos `.js` que estén en la raíz de este folder se registraran automáticamente como objetos instanciables dentro de `window.FrontEventsDTOS` quedando disponibles a nivel global del navegador y bajo el key definido en cada clase en el atributo estático `dtoName`.<br><br>Ej: `new FrontEventsDTOS.Pages()` creara una instancia del PagesDTO.
-
 #### Elementos Base
 Bajo el path `resources\assets\commons\js\event-bus\dtos\classes` se encuentran las clases base para ser extendidas y reutilizar funcionalidades.
 
@@ -445,6 +447,9 @@ Bajo el path `resources\assets\commons\js\event-bus\dtos\classes` se encuentran 
 
 * Provider.js: Clase con atributos para representar un proveedor.
 
+#### Clases
+
+> :bulb: Todos los archivos `.js` que estén en la raíz de este folder se registraran automáticamente como objetos instanciables dentro de `window.FrontEventsDTOS` quedando disponibles a nivel global del navegador y bajo el key definido en cada clase en el atributo estático `dtoName`.<br><br>Ej: `new FrontEventsDTOS.Pages()` creara una instancia del PagesDTO.
 
 ### Eventos.
 Bajo el path `resources\assets\commons\js\event-bus\events` están ubicadas las clases que definen los eventos.
