@@ -205,7 +205,7 @@ Clase con la data necesaria para los eventos:
 
 * Eventos
     * [UserSessionLimitChangeEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserSessionLimitChangeEvent.php)
-    * [UserSessionLimitChangeDelayedEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserSessionLimitChangeDelayedEvent.php) `Este extiende de UserSessionLimitChangeEvent`
+    * [UserSessionLimitChangeDelayedEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserSessionLimitChangeDelayedEvent.php) Este extiende de `UserSessionLimitChangeEvent`.
 * Data
     * [UserEventData](https://github.com/micasino/site/blob/master/app/EventsData/UserEventData.php) `userData`
     * **_?int_** `minutes`
@@ -216,7 +216,7 @@ Clase con la data necesaria para los eventos:
 
 * Eventos
     * [UserSpendingLimitsChangeEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserSpendingLimitsChangeEvent.php)
-    * [UserSpendingLimitsChangeDelayedEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserSpendingLimitsChangeDelayedEvent.php) `Este extiende de UserSpendingLimitsChangeEvent`
+    * [UserSpendingLimitsChangeDelayedEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserSpendingLimitsChangeDelayedEvent.php) Este extiende de `UserSpendingLimitsChangeEvent`.
 * Data
     * [UserEventData](https://github.com/micasino/site/blob/master/app/EventsData/UserEventData.php) `userData`
     * **_string_** `currencyIso`
@@ -258,6 +258,13 @@ En el path `app\Services\Shared\SendEvents` se encuentra la clase [Events.php](h
 ### Eventos actuales.
 
 #### User
+
+##### UserAutoLockEvent
+Acción de auto bloquear la cuenta por un tiempo. Desde el panel de usuario, sección Juego Responsable.
+
+![UserAutoLockEvent.jpg](https://drive.google.com/uc?export=view&id=1AIp48voV1r8fC_n5Pyl0hdIoMpHjWUbn)
+![UserAutoLockEvent2.jpg](https://drive.google.com/uc?export=view&id=1gndOY1frWTudcuRE9tE3P30OFp4IlBW2)
+![UserAutoLockEvent3.jpg](https://drive.google.com/uc?export=view&id=1UR6XVFLYQkhWP9Tn3F5ZNjNx6a75MV2m)
 
 ##### UserFirstDepositEvent
 Acción de un nuevo usuario realizando su primer depósito exitoso en la plataforma.
