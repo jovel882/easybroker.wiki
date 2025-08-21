@@ -167,7 +167,7 @@ Clase con la data necesaria para los eventos de `Sportsbook` que extienden de la
 ###### UserAutoLockEventData
 Clase con la data necesaria para el evento [UserAutoLockEvent](#userautolockevent).
 
-####### Data
+* Data
     * [UserEventData](https://github.com/micasino/site/blob/master/app/EventsData/UserEventData.php) `userData`
     * **_int_** `months`
     * **_string_** `reason`
