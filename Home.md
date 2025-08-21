@@ -165,9 +165,9 @@ Clase con la data necesaria para los eventos de `Sportsbook` que extienden de la
 ##### User
 
 ###### UserAutoLockEventData
-Clase con la data necesaria para el evento [UserAutoLockEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserAutoLockEvent.php).
+Clase con la data necesaria para el evento [UserAutoLockEvent](#userautolockevent).
 
-* Data
+####### Data
     * [UserEventData](https://github.com/micasino/site/blob/master/app/EventsData/UserEventData.php) `userData`
     * **_int_** `months`
     * **_string_** `reason`
@@ -263,7 +263,7 @@ En el path `app\Services\Shared\SendEvents` se encuentra la clase [Events.php](h
 
 #### User
 
-##### UserAutoLockEvent
+##### [UserAutoLockEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserAutoLockEvent.php)
 
 ###### Data
 [UserAutoLockEventData](#userautolockeventdata)
