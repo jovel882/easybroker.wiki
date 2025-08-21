@@ -243,11 +243,11 @@ Bajo el path `app\Events` esta ubicadas las clases que definen los eventos.
         * `domain`
         * `datetime`
         * `locale`
-    * A descarta la definición del método abstracto `broadcastAs` que en el flujo normal de laravel define el nombre del canal broadcast para propagar el evento, pero que por ahora en nuestro caso solo define el nombre estándar para darle al evento.
+    * A descarta la definición del método abstracto `broadcastAs` que en el flujo normal de Laravel define el nombre del canal broadcast para propagar el evento, pero que por ahora en nuestro caso solo define el nombre estándar para darle al evento.
 * UserQueuedEvent.php: Clase base abstracta que extiende de `BaseQueuedEvent` y que esta destinada a ser extendida por las clases para eventos que cuenten con relación con la entidad de `Usuario`.
 
 ### Service Provider
-En el `app\Providers\EventServiceProvider.php` se definen los suscriptores que se utilizan y estan activos en el flujo de envió de eventos en el atributo `subscribe`.
+En el `app\Providers\EventServiceProvider.php` se definen los suscriptores que se utilizan y están activos en el flujo de envió de eventos en el atributo `subscribe`.
 
 ### Subscribers
 Se usan los suscriptores de eventos para poder aprovechar la naturaleza de esto y bajo una misma clase encapsular el trabajo hacia varios eventos que puedan llegara a tener sentido que convivan juntos. Estos están bajo el path `app\Listeners` y el sufijo `Subscriber`.
@@ -264,6 +264,11 @@ En el path `app\Services\Shared\SendEvents` se encuentra la clase [Events.php](h
 #### User
 
 ##### UserAutoLockEvent
+
+###### Data
+[UserAutoLockEventData](#userautolockeventdata)
+
+###### Flujo
 Acción de auto bloquear la cuenta por un tiempo. Desde el panel de usuario, sección Juego Responsable.
 
 ![UserAutoLockEvent.jpg](https://drive.google.com/uc?export=view&id=1AIp48voV1r8fC_n5Pyl0hdIoMpHjWUbn)
@@ -603,14 +608,17 @@ Clase con la data necesaria para el evento [UserFirstDeposit](https://github.com
 ### Eventos.
 Bajo el path `resources\assets\commons\js\event-bus\events` están ubicadas las clases que definen los eventos.
 
-> :bulb: Cada clase recibe un DTO en su constructor y este se encarga de validar que coincida con el tipo definido por cada evento.
-
-> :bulb: Todos los archivos `.js` que estén en la raíz de este folder se registraran automáticamente como objetos instanciables dentro de `window.FrontEvents` quedando disponibles a nivel global del navegador y bajo el key definido en cada clase en el atributo estático `eventName`.<br><br>Ej: `new FrontEvents.LandingPage(new FrontEventsDTOS.Pages())` creara una instancia del evento LandingPage.<br><br>Además cada `eventName` de cada clase se sumara en el arreglo de `window.FrontEventsEnabled` quedando disponibles a nivel global del navegador para validar si determinado evento esta disponible.
-
-
 #### Elementos Base
 Bajo el path `resources\assets\commons\js\event-bus\events\classes` se encuentran las clases base para ser extendidas y reutilizar funcionalidades.
 
 * BaseEvent.js: Clase base que no se puede instanciar directamente y esta pensada para hacer extender las demás clases para eventos con métodos y atributos en común y reutilizables.
 
     * Recibe en su constructor el DTO y una clase para validar si efectivamente el DTO es una instancia de dicha clase.
+
+#### Clases
+
+> :bulb: Todas estas clases extienden de `BaseEvent` y por ende cuentan con los atributos y métodos definidos en estas clase base.
+
+> :bulb: Cada clase recibe un DTO en su constructor y este se encarga de validar que coincida con el tipo definido por cada evento.
+
+> :bulb: Todos los archivos `.js` que estén en la raíz de este folder se registraran automáticamente como objetos instanciables dentro de `window.FrontEvents` quedando disponibles a nivel global del navegador y bajo el key definido en cada clase en el atributo estático `eventName`.<br><br>Ej: `new FrontEvents.LandingPage(new FrontEventsDTOS.Pages())` creara una instancia del evento LandingPage.<br><br>Además cada `eventName` de cada clase se sumara en el arreglo de `window.FrontEventsEnabled` quedando disponibles a nivel global del navegador para validar si determinado evento esta disponible.
