@@ -14,6 +14,35 @@ Bajo el path `app\EventsData` esta ubicadas las clases que definen la data neces
 * UserEventData.php: Clase base abstracta que extiende de `BaseEventData` y que esta destinada a ser extendida por las clases de data para eventos que cuenten con relación con la entidad de `Usuario` con un atributo común para compartir.
 * EventDataInterface.php: Interface para hacer cumplir con el contrato por parte de cualquier clase de data para eventos.
 
+#### Clases
+
+##### CaptainUp
+
+###### CaptainUpData.php
+Clase para envolver la data de los eventos y sumarle la configuración del proveedor en el [CaptainUpSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/CaptainUpSubscriber.php).
+
+* Data
+    * [UserEventData](https://github.com/micasino/site/blob/master/app/EventsData/UserEventData.php) `baseEventData`
+    * [Configuration](https://github.com/micasino/site/blob/master/app/Services/CaptainUp/Dtos/Configuration.php) `config`
+
+###### UserSessionAlertChangeEventData.php
+Clase que extiende de la original [UserSessionAlertChangeEventData](https://github.com/micasino/site/blob/master/app/EventsData/User/UserSessionAlertChangeEventData.php) y se usa para sobrescribir la data de este evento y sumarle la configuración del proveedor en el [CaptainUpSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/CaptainUpSubscriber.php).
+
+* Data
+    * [CaptainUpData](https://github.com/micasino/site/blob/master/app/EventsData/CaptainUp/CaptainUpData.php) `captainUpData`
+
+###### UserSessionLimitChangeEventData.php
+Clase que extiende de la original [UserSessionLimitChangeEventData](https://github.com/micasino/site/blob/master/app/EventsData/User/UserSessionLimitChangeEventData.php) y se usa para sobrescribir la data de este evento y sumarle la configuración del proveedor en el [CaptainUpSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/CaptainUpSubscriber.php).
+
+* Data
+    * [CaptainUpData](https://github.com/micasino/site/blob/master/app/EventsData/CaptainUp/CaptainUpData.php) `captainUpData`
+
+###### UserSpendingLimitsChangeEventData.php
+Clase que extiende de la original [UserSpendingLimitsChangeEventData](https://github.com/micasino/site/blob/master/app/EventsData/User/UserSpendingLimitsChangeEventData.php) y se usa para sobrescribir la data de este evento y sumarle la configuración del proveedor en el [CaptainUpSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/CaptainUpSubscriber.php).
+
+* Data
+    * [CaptainUpData](https://github.com/micasino/site/blob/master/app/EventsData/CaptainUp/CaptainUpData.php) `captainUpData`
+
 ### Eventos
 Bajo el path `app\Events` esta ubicadas las clases que definen los eventos.
 
