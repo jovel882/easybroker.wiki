@@ -254,10 +254,10 @@ Se usan los suscriptores de eventos para poder aprovechar la naturaleza de esto 
 
 #### Clases
 
-#### [CaptainUpSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/CaptainUpSubscriber.php)
+##### [CaptainUpSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/CaptainUpSubscriber.php)
 Clase que subcribe y envia los eventos a CaptainUp.
 
-#### Eventos
+###### Eventos
 * [CasinoBetEvent](#casinobetevent)
 * [CasinoRefundEvent](#casinorefundevent)
 * [CasinoWinEvent](#casinowinevent)
