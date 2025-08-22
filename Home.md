@@ -10,53 +10,56 @@ Las partes mas relevantes son:
 Bajo el path `app\EventsData` esta ubicadas las clases que definen la data necesaria para despachar los eventos.
 
 #### Elementos Base
-* [BaseEventData](https://github.com/micasino/site/blob/master/app/EventsData/BaseEventData.php): Clase base abstracta desde la cual hacer extender las demás clases de data para eventos con métodos en común y reutilizables.
-* [UserEventData](https://github.com/micasino/site/blob/master/app/EventsData/UserEventData.php): Clase base abstracta que extiende de `BaseEventData` y que esta destinada a ser extendida por las clases de data para eventos que cuenten con relación con la entidad de `Usuario` con un atributo común para compartir.
-* EventDataInterface.php: Interface para hacer cumplir con el contrato por parte de cualquier clase de data para eventos.
+##### [BaseEventData](https://github.com/micasino/site/blob/master/app/EventsData/BaseEventData.php)
+Clase base abstracta desde la cual hacer extender las demás clases de data para eventos con métodos en común y reutilizables.
+##### [UserEventData](https://github.com/micasino/site/blob/master/app/EventsData/UserEventData.php)
+Clase base abstracta que extiende de `BaseEventData` y que esta destinada a ser extendida por las clases de data para eventos que cuenten con relación con la entidad de `Usuario` con un atributo común para compartir.
+##### [EventDataInterface](https://github.com/micasino/site/blob/master/app/EventsData/EventDataInterface.php)
+Interface para hacer cumplir con el contrato por parte de cualquier clase de data para eventos.
 
 #### Clases
 
-> :bulb: Todas estas clases extienden de `UserEventData` que a su vez extiende de `BaseEventData` y por ende cuentan con los atributos y métodos definidos en estas clases base.
+> :bulb: Todas estas clases extienden de [UserEventData](#usereventdata) que a su vez extiende de [BaseEventData](#baseeventdata) y por ende cuentan con los atributos y métodos definidos en estas clases base.
 
 ##### CaptainUp
 
-###### CaptainUpData
-Clase que extiende de [UserEventData](https://github.com/micasino/site/blob/master/app/EventsData/UserEventData.php) se usa para envolver la data de los eventos y sumarle la configuración del proveedor en el [CaptainUpSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/CaptainUpSubscriber.php).
+###### [CaptainUpData](https://github.com/micasino/site/blob/master/app/EventsData/CaptainUp/CaptainUpData.php)
+Clase que extiende de [UserEventData](#usereventdata) se usa para envolver la data de los eventos y sumarle la configuración del proveedor en el [CaptainUpSubscriber](#captainupsubscriber).
 
 * Data
-    * [UserEventData](https://github.com/micasino/site/blob/master/app/EventsData/UserEventData.php) `baseEventData`
+    * [UserEventData](#usereventdata) `baseEventData`
     * [Configuration](https://github.com/micasino/site/blob/master/app/Services/CaptainUp/Dtos/Configuration.php) `config`
 
-###### UserSessionAlertChangeEventData
-Clase que extiende de la original [UserSessionAlertChangeEventData](https://github.com/micasino/site/blob/master/app/EventsData/User/UserSessionAlertChangeEventData.php) y se usa para sobrescribir la data de este evento y sumarle la configuración del proveedor en el [CaptainUpSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/CaptainUpSubscriber.php).
+###### [UserSessionAlertChangeEventData](https://github.com/micasino/site/blob/master/app/EventsData/CaptainUp/UserSessionAlertChangeEventData.php)
+Clase que extiende de la original [UserSessionAlertChangeEventData](#usersessionalertchangeeventdata) y se usa para sobrescribir la data de este evento y sumarle la configuración del proveedor en el [CaptainUpSubscriber](#captainupsubscriber).
 
 * Data
-    * [CaptainUpData](https://github.com/micasino/site/blob/master/app/EventsData/CaptainUp/CaptainUpData.php) `captainUpData`
+    * [CaptainUpData](#captainupdata) `captainUpData`
 
-###### UserSessionLimitChangeEventData
-Clase que extiende de la original [UserSessionLimitChangeEventData](https://github.com/micasino/site/blob/master/app/EventsData/User/UserSessionLimitChangeEventData.php) y se usa para sobrescribir la data de este evento y sumarle la configuración del proveedor en el [CaptainUpSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/CaptainUpSubscriber.php).
-
-* Data
-    * [CaptainUpData](https://github.com/micasino/site/blob/master/app/EventsData/CaptainUp/CaptainUpData.php) `captainUpData`
-
-###### UserSpendingLimitsChangeEventData
-Clase que extiende de la original [UserSpendingLimitsChangeEventData](https://github.com/micasino/site/blob/master/app/EventsData/User/UserSpendingLimitsChangeEventData.php) y se usa para sobrescribir la data de este evento y sumarle la configuración del proveedor en el [CaptainUpSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/CaptainUpSubscriber.php).
+###### [UserSessionLimitChangeEventData](https://github.com/micasino/site/blob/master/app/EventsData/CaptainUp/UserSessionLimitChangeEventData.php)
+Clase que extiende de la original [UserSessionLimitChangeEventData](#usersessionlimitchangeeventdata) y se usa para sobrescribir la data de este evento y sumarle la configuración del proveedor en el [CaptainUpSubscriber](#captainupsubscriber).
 
 * Data
-    * [CaptainUpData](https://github.com/micasino/site/blob/master/app/EventsData/CaptainUp/CaptainUpData.php) `captainUpData`
+    * [CaptainUpData](#captainupdata) `captainUpData`
+
+###### [UserSpendingLimitsChangeEventData](https://github.com/micasino/site/blob/master/app/EventsData/CaptainUp/UserSpendingLimitsChangeEventData.php)
+Clase que extiende de la original [UserSpendingLimitsChangeEventData](#userspendinglimitschangeeventdata) y se usa para sobrescribir la data de este evento y sumarle la configuración del proveedor en el [CaptainUpSubscriber](#captainupsubscriber).
+
+* Data
+    * [CaptainUpData](#captainupdata) `captainUpData`
 
 ##### Casino
 
-###### CasinoEventData
+###### [CasinoEventData](https://github.com/micasino/site/blob/master/app/EventsData/Casino/CasinoEventData.php)
 Clase con la data necesaria para los eventos de `Casino` que extienden de la clase base [CasinoEvent](https://github.com/micasino/site/blob/master/app/Events/Casino/CasinoEvent.php).
 
 * Eventos
-    * [CasinoBetEvent](https://github.com/micasino/site/blob/master/app/Events/Casino/CasinoBetEvent.php)
-    * [CasinoRefundEvent](https://github.com/micasino/site/blob/master/app/Events/Casino/CasinoRefundEvent.php)
-    * [CasinoWinEvent](https://github.com/micasino/site/blob/master/app/Events/Casino/CasinoWinEvent.php)
-    * [CasinoWinRollbackEvent](https://github.com/micasino/site/blob/master/app/Events/Casino/CasinoWinRollbackEvent.php)
+    * [CasinoBetEvent](#casinobetevent)
+    * [CasinoRefundEvent](#casinorefundevent)
+    * [CasinoWinEvent](#casinowinevent)
+    * [CasinoWinRollbackEvent](#casinowinrollbackevent)
 * Data
-    * [UserEventData](https://github.com/micasino/site/blob/master/app/EventsData/UserEventData.php) `userData`
+    * [UserEventData](#usereventdata) `userData`
     * **_float_** `amount`
     * **_string_** `currency`
     * **_int_** `providerId`
@@ -68,15 +71,15 @@ Clase con la data necesaria para los eventos de `Casino` que extienden de la cla
 
 ##### LiveCasino
 
-###### LiveCasinoEventData
+###### [LiveCasinoEventData](https://github.com/micasino/site/blob/master/app/EventsData/LiveCasino/LiveCasinoEventData.php)
 Clase con la data necesaria para los eventos de `LiveCasino` que extienden de la clase base [LiveCasinoEvent](https://github.com/micasino/site/blob/master/app/Events/LiveCasino/LiveCasinoEvent.php).
 
 * Eventos
-    * [LiveCasinoBetEvent](https://github.com/micasino/site/blob/master/app/Events/LiveCasino/LiveCasinoBetEvent.php)
-    * [LiveCasinoRefundEvent](https://github.com/micasino/site/blob/master/app/Events/LiveCasino/LiveCasinoRefundEvent.php)
-    * [LiveCasinoWinEvent](https://github.com/micasino/site/blob/master/app/Events/LiveCasino/LiveCasinoWinEvent.php)
+    * [LiveCasinoBetEvent](#livecasinobetevent)
+    * [LiveCasinoRefundEvent](#livecasinorefundevent)
+    * [LiveCasinoWinEvent](#livecasinowinevent)
 * Data
-    * [UserEventData](https://github.com/micasino/site/blob/master/app/EventsData/UserEventData.php) `userData`
+    * [UserEventData](#usereventdata) `userData`
     * **_float_** `amount`
     * **_string_** `currency`
     * **_int_** `providerId`
@@ -89,40 +92,41 @@ Clase con la data necesaria para los eventos de `LiveCasino` que extienden de la
     * **_?object_** `walletResponse`
 ##### Optimove
 
-###### OptimoveData
-Clase que extiende de [UserEventData](https://github.com/micasino/site/blob/master/app/EventsData/UserEventData.php) se usa para envolver la data de los eventos y sumarle la configuración del proveedor en el [OptimoveSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/OptimoveSubscriber.php).
+###### [OptimoveData](https://github.com/micasino/site/blob/master/app/EventsData/Optimove/OptimoveData.php)
+Clase que extiende de [UserEventData](#usereventdata) se usa para envolver la data de los eventos y sumarle la configuración del proveedor en el [OptimoveSubscriber](#optimovesubscriber).
 
 * Data
-    * [UserEventData](https://github.com/micasino/site/blob/master/app/EventsData/UserEventData.php) `baseEventData`
+    * [UserEventData](#usereventdata) `baseEventData`
     * [Configuration](https://github.com/micasino/site/blob/master/app/Services/Optimove/SendEvent/Configuration.php) `config`
 
-###### UserSessionAlertChangeEventData
-Clase que extiende de la original [UserSessionAlertChangeEventData](https://github.com/micasino/site/blob/master/app/EventsData/User/UserSessionAlertChangeEventData.php) y se usa para sobrescribir la data de este evento y sumarle la configuración del proveedor en el [OptimoveSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/OptimoveSubscriber.php).
+###### [UserSessionAlertChangeEventData](https://github.com/micasino/site/blob/master/app/EventsData/Optimove/UserSessionAlertChangeEventData.php)
+Clase que extiende de la original [UserSessionAlertChangeEventData](#usersessionalertchangeeventdata) y se usa para sobrescribir la data de este evento y sumarle la configuración del proveedor en el [OptimoveSubscriber](#optimovesubscriber).
 
 * Data
-    * [OptimoveData](https://github.com/micasino/site/blob/master/app/EventsData/Optimove/OptimoveData.php) `optimoveData`
+    * [OptimoveData](#optimovedata) `optimoveData`
 
-###### UserSessionLimitChangeEventData
-Clase que extiende de la original [UserSessionLimitChangeEventData](https://github.com/micasino/site/blob/master/app/EventsData/User/UserSessionLimitChangeEventData.php) y se usa para sobrescribir la data de este evento y sumarle la configuración del proveedor en el [OptimoveSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/OptimoveSubscriber.php).
-
-* Data
-    * [OptimoveData](https://github.com/micasino/site/blob/master/app/EventsData/Optimove/OptimoveData.php) `optimoveData`
-
-###### UserSpendingLimitsChangeEventData
-Clase que extiende de la original [UserSpendingLimitsChangeEventData](https://github.com/micasino/site/blob/master/app/EventsData/User/UserSpendingLimitsChangeEventData.php) y se usa para sobrescribir la data de este evento y sumarle la configuración del proveedor en el [OptimoveSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/OptimoveSubscriber.php).
+###### [UserSessionLimitChangeEventData](https://github.com/micasino/site/blob/master/app/EventsData/Optimove/UserSessionLimitChangeEventData.php)
+Clase que extiende de la original [UserSessionLimitChangeEventData](#usersessionlimitchangeeventdata) y se usa para sobrescribir la data de este evento y sumarle la configuración del proveedor en el [OptimoveSubscriber](#optimovesubscriber).
 
 * Data
-    * [OptimoveData](https://github.com/micasino/site/blob/master/app/EventsData/Optimove/OptimoveData.php) `optimoveData`
+    * [OptimoveData](#optimovedata) `optimoveData`
+
+###### [UserSpendingLimitsChangeEventData](https://github.com/micasino/site/blob/master/app/EventsData/Optimove/UserSpendingLimitsChangeEventData.php)
+Clase que extiende de la original [UserSpendingLimitsChangeEventData](#userspendinglimitschangeeventdata) y se usa para sobrescribir la data de este evento y sumarle la configuración del proveedor en el [OptimoveSubscriber](#optimovesubscriber).
+
+* Data
+    * [OptimoveData](#optimovedata) `optimoveData`
+
 ##### PaymentMethods
 
-###### PaymentMethodsEventData
+###### [PaymentMethodsEventData](https://github.com/micasino/site/blob/master/app/EventsData/PaymentMethods/PaymentMethodsEventData.php)
 Clase con la data necesaria para los eventos de `PaymentMethods` que extienden de la clase base [PaymentMethodsEvent](https://github.com/micasino/site/blob/master/app/Events/PaymentMethods/PaymentMethodsEvent.php).
 
 * Eventos
-    * [DepositEvent](https://github.com/micasino/site/blob/master/app/Events/PaymentMethods/DepositEvent.php)
-    * [WithdrawalEvent](https://github.com/micasino/site/blob/master/app/Events/PaymentMethods/WithdrawalEvent.php)
+    * [DepositEvent](#depositevent)
+    * [WithdrawalEvent](#withdrawalevent)
 * Data
-    * [UserEventData](https://github.com/micasino/site/blob/master/app/EventsData/UserEventData.php) `userData`
+    * [UserEventData](#usereventdata) `userData`
     * **_float_** `amount`
     * **_string_** `currency`
     * **_int_** `paymentMethodId`
@@ -130,15 +134,15 @@ Clase con la data necesaria para los eventos de `PaymentMethods` que extienden d
     * **_?object_** `walletResponse`
 ##### Racebook
 
-###### RacebookEventData
+###### [RacebookEventData](https://github.com/micasino/site/blob/master/app/EventsData/Racebook/RacebookEventData.php)
 Clase con la data necesaria para los eventos de `Racebook` que extienden de la clase base [RacebookEvent](https://github.com/micasino/site/blob/master/app/Events/Racebook/RacebookEvent.php).
 
 * Eventos
-    * [RacebookBetEvent](https://github.com/micasino/site/blob/master/app/Events/Racebook/RacebookBetEvent.php)
-    * [RacebookRefundEvent](https://github.com/micasino/site/blob/master/app/Events/Racebook/RacebookRefundEvent.php)
-    * [RacebookWinEvent](https://github.com/micasino/site/blob/master/app/Events/Racebook/RacebookWinEvent.php)
+    * [RacebookBetEvent](#racebookbetevent)
+    * [RacebookRefundEvent](#racebookrefundevent)
+    * [RacebookWinEvent](#racebookwinevent)
 * Data
-    * [UserEventData](https://github.com/micasino/site/blob/master/app/EventsData/UserEventData.php) `userData`
+    * [UserEventData](#usereventdata) `userData`
     * **_float_** `amount`
     * **_string_** `currency`
     * **_int_** `providerId`
@@ -146,17 +150,17 @@ Clase con la data necesaria para los eventos de `Racebook` que extienden de la c
     * **_?object_** `walletResponse`
 ##### Sportsbook
 
-###### SportsbookEventData
+###### [SportsbookEventData](https://github.com/micasino/site/blob/master/app/EventsData/Sportsbook/SportsbookEventData.php)
 Clase con la data necesaria para los eventos de `Sportsbook` que extienden de la clase base [SportsbookEvent](https://github.com/micasino/site/blob/master/app/Events/Sportsbook/SportsbookEvent.php).
 
 * Eventos
-    * [SportsbookBetEvent](https://github.com/micasino/site/blob/master/app/Events/Sportsbook/SportsbookBetEvent.php)
-    * [SportsbookCashoutEvent](https://github.com/micasino/site/blob/master/app/Events/Sportsbook/SportsbookCashoutEvent.php)
-    * [SportsbookLossEvent](https://github.com/micasino/site/blob/master/app/Events/Sportsbook/SportsbookLossEvent.php)
-    * [SportsbookRefundEvent](https://github.com/micasino/site/blob/master/app/Events/Sportsbook/SportsbookRefundEvent.php)
-    * [SportsbookWinEvent](https://github.com/micasino/site/blob/master/app/Events/Sportsbook/SportsbookWinEvent.php)
+    * [SportsbookBetEvent](#sportsbookbetevent)
+    * [SportsbookCashoutEvent](#sportsbookcashoutevent)
+    * [SportsbookLossEvent](#sportsbooklossevent)
+    * [SportsbookRefundEvent](#sportsbookrefundevent)
+    * [SportsbookWinEvent](#sportsbookwinevent)
 * Data
-    * [UserEventData](https://github.com/micasino/site/blob/master/app/EventsData/UserEventData.php) `userData`
+    * [UserEventData](#usereventdata) `userData`
     * **_float_** `amount`
     * **_string_** `currency`
     * **_int_** `providerId`
@@ -164,63 +168,63 @@ Clase con la data necesaria para los eventos de `Sportsbook` que extienden de la
     * **_?object_** `walletResponse`
 ##### User
 
-###### UserAutoLockEventData
+###### [UserAutoLockEventData](https://github.com/micasino/site/blob/master/app/EventsData/User/UserAutoLockEventData.php)
 Clase con la data necesaria para el evento [UserAutoLockEvent](#userautolockevent).
 
 * Data
-    * [UserEventData](https://github.com/micasino/site/blob/master/app/EventsData/UserEventData.php) `userData`
+    * [UserEventData](#usereventdata) `userData`
     * **_int_** `months`
     * **_string_** `reason`
-###### UserFirstDepositEventData
-Clase con la data necesaria para el evento [UserFirstDepositEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserFirstDepositEvent.php).
+###### [UserFirstDepositEventData](https://github.com/micasino/site/blob/master/app/EventsData/User/UserFirstDepositEventData.php)
+Clase con la data necesaria para el evento [UserFirstDepositEvent](#userfirstdepositevent).
 
 * Data
-    * [UserEventData](https://github.com/micasino/site/blob/master/app/EventsData/UserEventData.php) `userData`
+    * [UserEventData](#usereventdata) `userData`
     * [Transaction](https://github.com/micasino/site/blob/master/app/Core/Entities/Transaction.php) `transaction`
-###### UserLoginEventData
-Clase con la data necesaria para el evento [UserLoginEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserLoginEvent.php).
+###### [UserLoginEventData](https://github.com/micasino/site/blob/master/app/EventsData/User/UserLoginEventData.php)
+Clase con la data necesaria para el evento [UserLoginEvent](#userloginevent).
 
 * Data
-    * [UserEventData](https://github.com/micasino/site/blob/master/app/EventsData/UserEventData.php) `userData`
+    * [UserEventData](#usereventdata) `userData`
     * **_int_** `timestamp`
-###### UserPasswordChangeEventData
-Clase con la data necesaria para el evento [UserPasswordChangeEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserPasswordChangeEvent.php).
+###### [UserPasswordChangeEventData](https://github.com/micasino/site/blob/master/app/EventsData/User/UserPasswordChangeEventData.php)
+Clase con la data necesaria para el evento [UserPasswordChangeEvent](#userpasswordchangeevent).
 
 * Data
-    * [UserEventData](https://github.com/micasino/site/blob/master/app/EventsData/UserEventData.php) `userData`
+    * [UserEventData](#usereventdata) `userData`
     * **_int_** `timestamp`
-###### UserRegistrationEventData
-Clase con la data necesaria para el evento [UserRegistrationEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserRegistrationEvent.php).
+###### [UserRegistrationEventData](https://github.com/micasino/site/blob/master/app/EventsData/User/UserRegistrationEventData.php)
+Clase con la data necesaria para el evento [UserRegistrationEvent](#userregistrationevent).
 
 * Data
-    * [UserEventData](https://github.com/micasino/site/blob/master/app/EventsData/UserEventData.php) `userData`
+    * [UserEventData](#usereventdata) `userData`
     * **_int_** `timestamp`
-###### UserSessionAlertChangeEventData
-Clase con la data necesaria para el evento [UserSessionAlertChangeEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserSessionAlertChangeEvent.php).
+###### [UserSessionAlertChangeEventData](https://github.com/micasino/site/blob/master/app/EventsData/User/UserSessionAlertChangeEventData.php)
+Clase con la data necesaria para el evento [UserSessionAlertChangeEvent](#usersessionalertchangeevent).
 
 * Data
-    * [UserEventData](https://github.com/micasino/site/blob/master/app/EventsData/UserEventData.php) `userData`
+    * [UserEventData](#usereventdata) `userData`
     * **_?int_** `minutes`
     * **_int_** `timestamp`
-###### UserSessionLimitChangeEventData
+###### [UserSessionLimitChangeEventData](https://github.com/micasino/site/blob/master/app/EventsData/User/UserSessionLimitChangeEventData.php)
 Clase con la data necesaria para los eventos:
 
 * Eventos
-    * [UserSessionLimitChangeEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserSessionLimitChangeEvent.php)
-    * [UserSessionLimitChangeDelayedEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserSessionLimitChangeDelayedEvent.php) Este extiende de `UserSessionLimitChangeEvent`.
+    * [UserSessionLimitChangeEvent](#usersessionlimitchangeevent)
+    * [UserSessionLimitChangeDelayedEvent](#usersessionlimitchangedelayedevent) `Este extiende de ` [UserSessionLimitChangeEvent](#usersessionlimitchangeevent)
 * Data
-    * [UserEventData](https://github.com/micasino/site/blob/master/app/EventsData/UserEventData.php) `userData`
+    * [UserEventData](#usereventdata) `userData`
     * **_?int_** `minutes`
     * **_string_** `reason`
     * **_int_** `timestamp`
-###### UserSpendingLimitsChangeEventData
+###### [UserSpendingLimitsChangeEventData](https://github.com/micasino/site/blob/master/app/EventsData/User/UserSpendingLimitsChangeEventData.php)
 Clase con la data necesaria para los eventos:
 
 * Eventos
-    * [UserSpendingLimitsChangeEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserSpendingLimitsChangeEvent.php)
-    * [UserSpendingLimitsChangeDelayedEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserSpendingLimitsChangeDelayedEvent.php) Este extiende de `UserSpendingLimitsChangeEvent`.
+    * [UserSpendingLimitsChangeEvent](#userspendinglimitschangeevent)
+    * [UserSpendingLimitsChangeDelayedEvent](#userspendinglimitschangedelayedevent) `Este extiende de ` [UserSpendingLimitsChangeEvent](#userspendinglimitschangeevent)
 * Data
-    * [UserEventData](https://github.com/micasino/site/blob/master/app/EventsData/UserEventData.php) `userData`
+    * [UserEventData](#usereventdata) `userData`
     * **_string_** `currencyIso`
     * **_?float_** `depositLimitAmount`
     * **_string_** `depositLimitPeriod`
@@ -228,26 +232,31 @@ Clase con la data necesaria para los eventos:
     * **_string_** `betLimitPeriod`
     * **_string_** `reason`
     * **_int_** `timestamp`
-###### UserUpdateEventData
-Clase con la data necesaria para el evento [UserUpdateEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserUpdateEvent.php).
+###### [UserUpdateEventData](https://github.com/micasino/site/blob/master/app/EventsData/User/UserUpdateEventData.php)
+Clase con la data necesaria para el evento [UserUpdateEvent](#userupdateevent).
 
 * Data
-    * [UserEventData](https://github.com/micasino/site/blob/master/app/EventsData/UserEventData.php) `userData`
+    * [UserEventData](#usereventdata) `userData`
     * **_bool_** `receiveNotifications`
 ### Eventos
 Bajo el path `app\Events` esta ubicadas las clases que definen los eventos.
 
 #### Elementos Base
-* BaseQueuedEvent.php: Clase base abstracta desde la cual hacer extender las demás clases de eventos con métodos y atributos en común, reutilizables.
-    * Se encarga de obtener y setear los valores a los atributos de:
-        * `domain`
-        * `datetime`
-        * `locale`
-    * A descarta la definición del método abstracto `broadcastAs` que en el flujo normal de Laravel define el nombre del canal broadcast para propagar el evento, pero que por ahora en nuestro caso solo define el nombre estándar para darle al evento.
-* UserQueuedEvent.php: Clase base abstracta que extiende de `BaseQueuedEvent` y que esta destinada a ser extendida por las clases para eventos que cuenten con relación con la entidad de `Usuario`.
+
+##### [BaseQueuedEvent](https://github.com/micasino/site/blob/master/app/Events/BaseQueuedEvent.php)
+Clase base abstracta desde la cual hacer extender las demás clases de eventos con métodos y atributos en común, reutilizables.
+
+* Se encarga de obtener y setear los valores a los atributos de:
+    * `domain`
+    * `datetime`
+    * `locale`
+* A descarta la definición del método abstracto `broadcastAs` que en el flujo normal de Laravel define el nombre del canal broadcast para propagar el evento, pero que por ahora en nuestro caso solo define el nombre estándar para darle al evento.
+
+##### [UserQueuedEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserQueuedEvent.php)
+Clase base abstracta que extiende de [BaseQueuedEvent](#basequeuedevent) y que esta destinada a ser extendida por las clases para eventos que cuenten con relación con la entidad de `Usuario` con un atributo común para compartir.
 
 ### Service Provider
-En el `app\Providers\EventServiceProvider.php` se definen los suscriptores que se utilizan y están activos en el flujo de envió de eventos en el atributo `subscribe`.
+En el [EventServiceProvider](https://github.com/micasino/site/blob/master/app/Providers/EventServiceProvider.php) se definen los suscriptores que se utilizan y están activos en el flujo de envió de eventos en el atributo `subscribe`.
 
 ### Subscribers
 Se usan los suscriptores de eventos para poder aprovechar la naturaleza de esto y bajo una misma clase encapsular el trabajo hacia varios eventos que puedan llegara a tener sentido que convivan juntos. Estos están bajo el path `app\Listeners` y el sufijo `Subscriber`.
@@ -303,7 +312,7 @@ Clase que subcribe y propaga los eventos hacia el frontend.
 Clase que subcribe el evento [UserRegistrationEvent](#userregistrationevent) y solicita los datos de usuario a MetaMap atraves de webhook.
 
 
-##### (OptimoveSubscriber)[https://github.com/micasino/site/blob/master/app/Listeners/OptimoveSubscriber.php]
+##### [OptimoveSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/OptimoveSubscriber.php)
 Clase que subcribe y envia los eventos a Optimove.
 
 ###### Eventos
@@ -335,7 +344,7 @@ Clase que subcribe y envia los eventos a Optimove.
 * [UserSpendingLimitsChangeEvent](#userspendinglimitschangeevent)
 * [UserUpdateEvent](#userupdateevent)
 
-##### (UserLimitsSubscriber)[https://github.com/micasino/site/blob/master/app/Listeners/UserLimitsSubscriber.php]
+##### [UserLimitsSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/UserLimitsSubscriber.php)
 Clase que subcribe y gestiona los eventos relacionados con los límites de usuario para aplicar las restricciones correspondientes en la plataforma inmediatamente.
 
 ###### Eventos
@@ -343,7 +352,7 @@ Clase que subcribe y gestiona los eventos relacionados con los límites de usuar
 * [UserSessionLimitChangeEvent](#usersessionlimitchangeevent)
 * [UserSpendingLimitsChangeEvent](#userspendinglimitschangeevent)
 
-##### (UserLimitsDelayedSubscriber)[https://github.com/micasino/site/blob/master/app/Listeners/UserLimitsDelayedSubscriber.php]
+##### [UserLimitsDelayedSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/UserLimitsDelayedSubscriber.php)
 Clase que subcribe y gestiona los eventos relacionados con los límites de usuario para aplicar las restricciones correspondientes en la plataforma con un retraso de 24 horas.
 
 ###### Eventos
@@ -357,7 +366,7 @@ En el path `app\Services\Shared\SendEvents` se encuentra la clase [Events.php](h
 
 ### Eventos actuales.
 
-> :bulb: Todas estas clases extienden de `UserQueuedEvent` que a su vez extiende de `BaseQueuedEvent` y por ende cuentan con los atributos y métodos definidos en estas clases base.
+> :bulb: Todas estas clases extienden de [UserQueuedEvent](#userqueuedevent) que a su vez extiende de [BaseQueuedEvent](#basequeuedevent) y por ende cuentan con los atributos y métodos definidos en estas clases base.
 
 #### User
 
@@ -373,7 +382,12 @@ Acción de auto bloquear la cuenta por un tiempo. Desde el panel de usuario, sec
 ![UserAutoLockEvent2.jpg](https://drive.google.com/uc?export=view&id=1gndOY1frWTudcuRE9tE3P30OFp4IlBW2)
 ![UserAutoLockEvent3.jpg](https://drive.google.com/uc?export=view&id=1UR6XVFLYQkhWP9Tn3F5ZNjNx6a75MV2m)
 
-##### UserFirstDepositEvent
+##### [UserFirstDepositEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserFirstDepositEvent.php)
+
+###### Data
+[UserFirstDepositEventData](#userfirstdepositeventdata)
+
+###### Flujo
 Acción de un nuevo usuario realizando su primer depósito exitoso en la plataforma.
 
 ![UserFirstDepositEvent.jpg](https://drive.google.com/uc?export=view&id=1UFWJWJvRTO0wJ8VZwtUrvltIyX_UWINF)
@@ -381,97 +395,171 @@ Acción de un nuevo usuario realizando su primer depósito exitoso en la platafo
 ![UserFirstDepositEvent3.jpg](https://drive.google.com/uc?export=view&id=1_uHJx1X3r67Q-fbC2cTc0UkMzZY1FBcg)
 ![UserFirstDepositEvent4.jpg](https://drive.google.com/uc?export=view&id=1MoEULJsvVgZJD1pWM33PWz1GPyo3oN3i)
 
-##### UserLoginEvent
+##### [UserLoginEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserLoginEvent.php)
+###### Data
+[UserLoginEventData](#userlogineventdata)
+
+###### Flujo
 Acción de un usuario iniciando sesión en su cuenta.
 
 ![UserLoginEvent.jpg](https://drive.google.com/uc?export=view&id=1d1yMf-P9pe6QilyFOd6W_Gde01ZqAGSc)
 
-##### UserPasswordChangeEvent
+##### [UserPasswordChangeEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserPasswordChangeEvent.php)
+###### Data
+[UserPasswordChangeEventData](#userpasswordchangeeventdata)
+
+###### Flujo
 Acción de realizar cambio de contraseña, desde el panel de usuario sección Seguridad.
 
 ![UserPasswordChangeEvent.jpg](https://drive.google.com/uc?export=view&id=15IJuWK5bwxKv5ja0h7WCU5MOVFJrcNMl)
 ![UserPasswordChangeEvent2.jpg](https://drive.google.com/uc?export=view&id=1L05KtRG_sxqiPkuDJXNN5xZbI1SMFdn-)
 
-##### UserRegistrationEvent
+##### [UserRegistrationEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserRegistrationEvent.php)
+###### Data
+[UserRegistrationEventData](#userregistrationeventdata)
+
+###### Flujo
 Acción de realizar el registro exitoso.
 
 ![UserRegistrationEvent.jpg](https://drive.google.com/uc?export=view&id=1yTPz8exWwGTOUzzdum2AJmVV-r6tBuwT)
 ![UserRegistrationEvent2.jpg](https://drive.google.com/uc?export=view&id=1BGP8iJD3t-3hZMUu_SbvD_Bq73x0WeLi)
 ![UserRegistrationEvent3.jpg](https://drive.google.com/uc?export=view&id=1_dLXjBMfof2WZaadh4BCzJfABVcyjHyc)
 
-##### UserSessionAlertChangeEvent
+##### [UserSessionAlertChangeEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserSessionAlertChangeEvent.php)
+###### Data
+[UserSessionAlertChangeEventData](#usersessionalertchangeeventdata)
+
+###### Flujo
 Acción de habilitar o deshabilitar Alertas de sesión. Desde el panel de usuario, sección Juego Responsable.
 
 ![UserSessionAlertChangeEvent.jpg](https://drive.google.com/uc?export=view&id=1Aci6sex9X4cD8LoVsyPNZzeeeSmnP3s-)
 ![UserSessionAlertChangeEvent2.jpg](https://drive.google.com/uc?export=view&id=1z2hWQL31KfNY3WwDaLI2zLUTr2-5AdCh)
 
-##### UserSessionLimitChangeEvent
+##### [UserSessionLimitChangeEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserSessionLimitChangeEvent.php)
+###### Data
+[UserSessionLimitChangeEventData](#usersessionlimitchangeeventdata)
+
+###### Flujo
 Acción de activar límite de sesión y/o hacerlo mas restrictivo disminuyendo su valor, Desde el panel de usuario, sección Juego Responsable.
 
 ![UserSessionLimitChangeEvent.jpg](https://drive.google.com/uc?export=view&id=1zAdeKKE5aoU9HtaKjsJ9yt58UIDIa-h6)
 ![UserSessionLimitChangeEvent2.jpg](https://drive.google.com/uc?export=view&id=1ox0Boq5a38OHWs7_kbMZPkYvGWHFocqp)
 
 
-##### UserSessionLimitChangeDelayedEvent
+##### [UserSessionLimitChangeDelayedEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserSessionLimitChangeDelayedEvent.php)
+Extiende de [UserSessionLimitChangeEvent](#usersessionlimitchangeevent).
+###### Data
+[UserSessionLimitChangeEventData](#usersessionlimitchangeeventdata)
+
+###### Flujo
 Acción de aumentar el tiempo de límite de sesión y hacerlo menos restrictivo, Desde el panel de usuario, sección Juego Responsable. Se aplica con una espera o delay de 24 horas.
 
 ![UserSessionLimitChangeDelayedEvent.jpg](https://drive.google.com/uc?export=view&id=1yT_3E-8v1BYe9tgQb8-H2UxkAEOZL6lE)
 
-##### UserSpendingLimitsChangeEvent
+##### [UserSpendingLimitsChangeEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserSpendingLimitsChangeEvent.php)
+###### Data
+[UserSpendingLimitsChangeEventData](#userspendinglimitschangeeventdata)
+
+###### Flujo
 Acción de aplicar un límite de gasto y/o hacerlo mas restrictivo disminuyendo su valor, desde el panel de usuario sección juego responsable.
 
 ![UserSpendingLimitsChangeEvent.jpg](https://drive.google.com/uc?export=view&id=10e91N5bYYQAo5GTatuP4pcgh4dXpSoMU)
 ![UserSpendingLimitsChangeEvent2.jpg](https://drive.google.com/uc?export=view&id=1KPOROmXH9_WzTyWfht2JMFkNwP7_ZROc)
 
-##### UserSpendingLimitsChangeDelayedEvent
+##### [UserSpendingLimitsChangeDelayedEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserSpendingLimitsChangeDelayedEvent.php)
+Extiende de [UserSpendingLimitsChangeEvent](#userspendinglimitschangeevent).
+###### Data
+[UserSpendingLimitsChangeEventData](#userspendinglimitschangeeventdata)
+
+###### Flujo
 Acción de aumentar el límite de gasto y hacerlo menos restrictivo, desde el panel de usuario sección juego responsable. Se aplica con una espera o delay de 24 horas.
 
 ![UserSpendingLimitsChangeDelayedEvent.jpg](https://drive.google.com/uc?export=view&id=1laU56samyi4ia0Of6T8JFEnkegWVn8eG)
 
-##### UserUpdateEvent
+##### [UserUpdateEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserUpdateEvent.php)
+###### Data
+[UserUpdateEventData](#userupdateeventdata)
+
+###### Flujo
 Acción de actualizar el perfil, desde el panel de usuario, sección Perfil.
 
 ![UserUpdateEvent.jpg](https://drive.google.com/uc?export=view&id=1Ta619QPuPitUPKPy3uwr2-00bx8WYChf)
 
 #### Casino
 
-##### CasinoBetEvent
+##### [CasinoBetEvent](https://github.com/micasino/site/blob/master/app/Events/Casino/CasinoBetEvent.php)
+###### Data
+[CasinoEventData](#casinoeventdata)
+
+###### Flujo
 Acción de realizar una apuesta en casino slots. Esto implica seleccionar un juego, elegir un monto de apuesta y confirmar la apuesta.
 
 ![CasinoBetEvent.jpg](https://drive.google.com/uc?export=view&id=19CyHS6TTtWvSmE6AaZrZoKOxhYQ_vCc3)
 ![CasinoBetEvent2.jpg](https://drive.google.com/uc?export=view&id=1y-OOHyntZHhHuEx1pnng1wgORnSzKC9w)
 
-##### CasinoRefundEvent
+##### [CasinoRefundEvent](https://github.com/micasino/site/blob/master/app/Events/Casino/CasinoRefundEvent.php)
+###### Data
+[CasinoEventData](#casinoeventdata)
+
+###### Flujo
 Acción o escenario donde una apuesta de casino es reembolsada al usuario.
 
-##### CasinoWinEvent
+##### [CasinoWinEvent](https://github.com/micasino/site/blob/master/app/Events/Casino/CasinoWinEvent.php)
+###### Data
+[CasinoEventData](#casinoeventdata)
+
+###### Flujo
 Acción de obtener ganancia en un juego de casino slot.
 
 ![CasinoWinEvent.jpg](https://drive.google.com/uc?export=view&id=1RweOjN29-WYYqqmEORQG3elMNsL3gt0p)
 
-##### CasinoWinRollbackEvent
+##### [CasinoWinRollbackEvent](https://github.com/micasino/site/blob/master/app/Events/Casino/CasinoWinRollbackEvent.php)
+###### Data
+[CasinoEventData](#casinoeventdata)
+
+###### Flujo
 Acción escenario donde una ganancia previamente otorgada en un juego de casino es revertida.
 
 #### LiveCasino
 
-##### LiveCasinoBetEvent
+##### [LiveCasinoBetEvent](https://github.com/micasino/site/blob/master/app/Events/LiveCasino/LiveCasinoBetEvent.php)
+###### Data
+[LiveCasinoEventData](#livecasinoeventdata)
+
+###### Flujo
 Acción de realizar una apuesta en casino en vivo.
 
-##### LiveCasinoRefundEvent
+##### [LiveCasinoRefundEvent](https://github.com/micasino/site/blob/master/app/Events/LiveCasino/LiveCasinoRefundEvent.php)
+###### Data
+[LiveCasinoEventData](#livecasinoeventdata)
+
+###### Flujo
 Acción o escenario donde una apuesta de casino en vivo es reembolsada al usuario.
 
-##### LiveCasinoWinEvent
+##### [LiveCasinoWinEvent](https://github.com/micasino/site/blob/master/app/Events/LiveCasino/LiveCasinoWinEvent.php)
+###### Data
+[LiveCasinoEventData](#livecasinoeventdata)
+
+###### Flujo
 Acción de obtener ganancia en un juego de casino en vivo.
 
 #### PaymentMethods
 
-##### DepositEvent
+##### [DepositEvent](https://github.com/micasino/site/blob/master/app/Events/PaymentMethods/DepositEvent.php)
+###### Data
+[PaymentMethodsEventData](#paymentmethodseventdata)
+
+###### Flujo
 Acción de realizar un depósito y que sea exitoso.
 
 ![DepositEvent.jpg](https://drive.google.com/uc?export=view&id=1o8Uv9Fcpf9rHVFTgq6I00UxMDR3G56oe)
 ![DepositEvent2.jpg](https://drive.google.com/uc?export=view&id=1baa1NnVqsqvvBYOZ6t-bGZtaBUnPRwYX)
 
-##### WithdrawalEvent
+##### [WithdrawalEvent](https://github.com/micasino/site/blob/master/app/Events/PaymentMethods/WithdrawalEvent.php)
+###### Data
+[PaymentMethodsEventData](#paymentmethodseventdata)
+
+###### Flujo
 Acción de solicitar un retiro.
 
 ![WithdrawalEvent.jpg](https://drive.google.com/uc?export=view&id=1YrgdlxQLAZKcXwukl6nYAJjEo2N8AJKg)
@@ -479,39 +567,71 @@ Acción de solicitar un retiro.
 
 #### Racebook
 
-##### RacebookBetEvent
+##### [RacebookBetEvent](https://github.com/micasino/site/blob/master/app/Events/Racebook/RacebookBetEvent.php)
+###### Data
+[RacebookEventData](#racebookeventdata)
+
+###### Flujo
 Acción de realizar una apuesta en hipismo.
 
-##### RacebookRefundEvent
+##### [RacebookRefundEvent](https://github.com/micasino/site/blob/master/app/Events/Racebook/RacebookRefundEvent.php)
+###### Data
+[RacebookEventData](#racebookeventdata)
+
+###### Flujo
 Acción o escenario donde una apuesta en hipismo es reembolsada al usuario.
 
-##### RacebookWinEvent
+##### [RacebookWinEvent](https://github.com/micasino/site/blob/master/app/Events/Racebook/RacebookWinEvent.php)
+###### Data
+[RacebookEventData](#racebookeventdata)
+
+###### Flujo
 Acción de obtener ganancia en una apuesta de hipismo.
 
 #### Sportsbook
 
-##### SportsbookBetEvent
+##### [SportsbookBetEvent](https://github.com/micasino/site/blob/master/app/Events/Sportsbook/SportsbookBetEvent.php)
+###### Data
+[SportsbookEventData](#sportsbookeventdata)
+
+###### Flujo
 Acción de realizar una apuesta deportiva.
 
 ![SportsbookBetEvent.jpg](https://drive.google.com/uc?export=view&id=1-ZtQKsn_XUk--c3731r_w-ZsXTCLOxL2)
 
-##### SportsbookCashoutEvent
+##### [SportsbookCashoutEvent](https://github.com/micasino/site/blob/master/app/Events/Sportsbook/SportsbookCashoutEvent.php)
+###### Data
+[SportsbookEventData](#sportsbookeventdata)
+
+###### Flujo
 Acción de realizar una apuesta y luego hacer cashout.
 
 ![SportsbookCashoutEvent.jpg](https://drive.google.com/uc?export=view&id=1zVl8on9cmOIQg22VKdOc_sXWFi0iu3HA)
 ![SportsbookCashoutEvent2.jpg](https://drive.google.com/uc?export=view&id=1My0hA_Cw2jz_74Xdc2PGryCzFnTVw887)
 ![SportsbookCashoutEvent3.jpg](https://drive.google.com/uc?export=view&id=1PdXzDfs9sBeN7Pf1zBK9MgUBXz1hqYXO)
 
-##### SportsbookLossEvent
+##### [SportsbookLossEvent](https://github.com/micasino/site/blob/master/app/Events/Sportsbook/SportsbookLossEvent.php)
+###### Data
+[SportsbookEventData](#sportsbookeventdata)
+
+###### Flujo
 Acción de realizar apuesta deportiva y perder.
 
 ![SportsbookLossEvent.jpg](https://drive.google.com/uc?export=view&id=1KjffFFO-4xfcjvxzenZmT5rOdTEw5YXs)
 ![SportsbookLossEvent2.jpg](https://drive.google.com/uc?export=view&id=13XlRIog8bYFvwfMM2XeMGsDt_edfZ8HW)
 
-##### SportsbookRefundEvent
+##### [SportsbookRefundEvent](https://github.com/micasino/site/blob/master/app/Events/Sportsbook/SportsbookRefundEvent.php)
+###### Data
+[SportsbookEventData](#sportsbookeventdata)
+
+###### Flujo
 Acción o escenario donde una apuesta deportiva es reembolsada al usuario.
 
-##### SportsbookWinEvent
+##### [SportsbookWinEvent](https://github.com/micasino/site/blob/master/app/Events/Sportsbook/SportsbookWinEvent.php)
+###### Data
+[SportsbookEventData](#sportsbookeventdata)
+
+###### Flujo
 Acción de realizar una apuesta deportiva y ganar.
 
 ![SportsbookWinEvent.jpg](https://drive.google.com/uc?export=view&id=1juvVXX5sioFBJlbL6g0-S91k4gCWYsDu)
