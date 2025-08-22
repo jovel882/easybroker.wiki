@@ -286,10 +286,10 @@ Clase que subcribe y envia los eventos a CaptainUp.
 * [UserSpendingLimitsChangeEvent](#userspendinglimitschangeevent)
 * [UserUpdateEvent](#userupdateevent)
 
-#### [FrontEventSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/FrontEventSubscriber.php)
+##### [FrontEventSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/FrontEventSubscriber.php)
 Clase que subcribe y propaga los eventos hacia el frontend.
 
-#### Eventos
+###### Eventos
 * [CasinoBetEvent](#casinobetevent)
 * [LiveCasinoBetEvent](#livecasinobetevent)
 * [DepositEvent](#depositevent)
@@ -299,14 +299,14 @@ Clase que subcribe y propaga los eventos hacia el frontend.
 * [UserLoginEvent](#userloginevent)
 * [UserRegistrationEvent](#userregistrationevent)
 
-#### [MetaMapSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/MetaMapSubscriber.php)
+##### [MetaMapSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/MetaMapSubscriber.php)
 Clase que subcribe el evento [UserRegistrationEvent](#userregistrationevent) y solicita los datos de usuario a MetaMap atraves de webhook.
 
 
-#### (OptimoveSubscriber)[https://github.com/micasino/site/blob/master/app/Listeners/OptimoveSubscriber.php]
+##### (OptimoveSubscriber)[https://github.com/micasino/site/blob/master/app/Listeners/OptimoveSubscriber.php]
 Clase que subcribe y envia los eventos a Optimove.
 
-#### Eventos
+###### Eventos
 * [CasinoBetEvent](#casinobetevent)
 * [CasinoRefundEvent](#casinorefundevent)
 * [CasinoWinEvent](#casinowinevent)
@@ -335,18 +335,18 @@ Clase que subcribe y envia los eventos a Optimove.
 * [UserSpendingLimitsChangeEvent](#userspendinglimitschangeevent)
 * [UserUpdateEvent](#userupdateevent)
 
-#### (UserLimitsSubscriber)[https://github.com/micasino/site/blob/master/app/Listeners/UserLimitsSubscriber.php]
+##### (UserLimitsSubscriber)[https://github.com/micasino/site/blob/master/app/Listeners/UserLimitsSubscriber.php]
 Clase que subcribe y gestiona los eventos relacionados con los límites de usuario para aplicar las restricciones correspondientes en la plataforma inmediatamente.
 
-#### Eventos
+###### Eventos
 * [UserSessionAlertChangeEvent](#usersessionalertchangeevent)
 * [UserSessionLimitChangeEvent](#usersessionlimitchangeevent)
 * [UserSpendingLimitsChangeEvent](#userspendinglimitschangeevent)
 
-#### (UserLimitsDelayedSubscriber)[https://github.com/micasino/site/blob/master/app/Listeners/UserLimitsDelayedSubscriber.php]
+##### (UserLimitsDelayedSubscriber)[https://github.com/micasino/site/blob/master/app/Listeners/UserLimitsDelayedSubscriber.php]
 Clase que subcribe y gestiona los eventos relacionados con los límites de usuario para aplicar las restricciones correspondientes en la plataforma con un retraso de 24 horas.
 
-#### Eventos
+###### Eventos
 * [UserSessionLimitChangeDelayedEvent](#usersessionlimitchangedelayedevent)
 * [UserSpendingLimitsChangeDelayedEvent](#userspendinglimitschangedelayedevent)
 
