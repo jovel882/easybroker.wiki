@@ -13,7 +13,7 @@ Bajo el path `app\EventsData` esta ubicadas las clases que definen la data neces
 ##### [BaseEventData](https://github.com/micasino/site/blob/master/app/EventsData/BaseEventData.php)
 Clase base abstracta desde la cual hacer extender las demás clases de data para eventos con métodos en común y reutilizables.
 ##### [UserEventData](https://github.com/micasino/site/blob/master/app/EventsData/UserEventData.php)
-Clase base abstracta que extiende de `BaseEventData` y que esta destinada a ser extendida por las clases de data para eventos que cuenten con relación con la entidad de `Usuario` con un atributo común para compartir.
+Clase base abstracta que extiende de [BaseEventData](#baseeventdata) y que esta destinada a ser extendida por las clases de data para eventos que cuenten con relación con la entidad de `Usuario` con un atributo común para compartir.
 ##### [EventDataInterface](https://github.com/micasino/site/blob/master/app/EventsData/EventDataInterface.php)
 Interface para hacer cumplir con el contrato por parte de cualquier clase de data para eventos.
 
@@ -649,32 +649,37 @@ Bajo el path `resources\assets\commons\js\event-bus\dtos` están ubicadas las cl
 #### Elementos Base
 Bajo el path `resources\assets\commons\js\event-bus\dtos\classes` se encuentran las clases base para ser extendidas y reutilizar funcionalidades.
 
-* BaseDTO.js: Clase base que no se puede instanciar directamente y esta pensada para hacer extender las demás clases DTOS para eventos con métodos y atributos en común y reutilizables.
+##### [BaseDTO](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/dtos/classes/BaseDTO.js)
+Clase base que no se puede instanciar directamente y esta pensada para hacer extender las demás clases DTOS para eventos con métodos y atributos en común y reutilizables.
 
-    * Se encarga de obtener y setear los valores para los atributos de:
-        * `validator`: Instancia de la clase [Validator](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/dtos/classes/Validator.js).
-        * `timestamp`
-        * `locale`
-        * `whiteLabelDomain`
-        * `timezone`
-        * `url`
-        * `ip`
-        * `navigator`
-        * `screen`
-        * `window`
-* UserBaseDTO.js: Clase base que no se puede instanciar directamente que extiende de `BaseDTO` y que esta destinada a ser extendida por las clases DTOS para eventos que cuenten con relación con la entidad de `Usuario` con un atributo común para compartir.
+* Se encarga de obtener y setear los valores para los atributos de:
+    * `validator`: Instancia de la clase [Validator](#validator).
+    * `timestamp`
+    * `locale`
+    * `whiteLabelDomain`
+    * `timezone`
+    * `url`
+    * `ip`
+    * `navigator`
+    * `screen`
+    * `window`
+##### [UserBaseDTO](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/dtos/classes/UserBaseDTO.js)
+Clase base que no se puede instanciar directamente que extiende de [BaseDTO](#basedto) y que esta destinada a ser extendida por las clases DTOS para eventos que cuenten con relación con la entidad de `Usuario` con un atributo común para compartir.
 
-* Validator.js: Clase con métodos para realizar validaciones comunes y reutilizables.
+##### [Validator](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/dtos/classes/Validator.js)
+Clase con métodos para realizar validaciones comunes y reutilizables.
 
-* AmountCurrency.js: Clase atributos para representar monto y moneda.
+##### [AmountCurrency](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/dtos/classes/AmountCurrency.js)
+Clase atributos para representar monto y moneda.
 
-* Provider.js: Clase con atributos para representar un proveedor.
+##### [Provider](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/dtos/classes/Provider.js)
+Clase con atributos para representar un proveedor.
 
 #### Clases
 
 > :bulb: Todos los archivos `.js` que estén en la raíz de este folder se registraran automáticamente como objetos instanciables dentro de `window.FrontEventsDTOS` quedando disponibles a nivel global del navegador y bajo el key definido en cada clase en el atributo estático `dtoName`.<br><br>Ej: `new FrontEventsDTOS.Pages()` creara una instancia del PagesDTO.
 
-> :bulb: Todas estas clases extienden de `BaseDTO` o `UserBaseDTO` que a su vez extiende de `BaseDTO` y por ende cuentan con los atributos y métodos definidos en estas clases base.
+> :bulb: Todas estas clases extienden de [BaseDTO](#basedto) o [UserBaseDTO](#userbasedto) que a su vez extiende de [BaseDTO](#basedto) y por ende cuentan con los atributos y métodos definidos en estas clases base.
 
 ##### AuthenticationSuccessDTO
 Clase con la data necesaria para los eventos:
@@ -829,14 +834,213 @@ Bajo el path `resources\assets\commons\js\event-bus\events` están ubicadas las 
 #### Elementos Base
 Bajo el path `resources\assets\commons\js\event-bus\events\classes` se encuentran las clases base para ser extendidas y reutilizar funcionalidades.
 
-* BaseEvent.js: Clase base que no se puede instanciar directamente y esta pensada para hacer extender las demás clases para eventos con métodos y atributos en común y reutilizables.
+##### [BaseEvent](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/classes/BaseEvent.js)
+Clase base que no se puede instanciar directamente y esta pensada para hacer extender las demás clases para eventos con métodos y atributos en común y reutilizables.
 
-    * Recibe en su constructor el DTO y una clase para validar si efectivamente el DTO es una instancia de dicha clase.
+* Recibe en su constructor el DTO y una clase para validar si efectivamente el DTO es una instancia de dicha clase.
 
 #### Clases
 
-> :bulb: Todas estas clases extienden de `BaseEvent` y por ende cuentan con los atributos y métodos definidos en estas clase base.
+> :bulb: Todas estas clases extienden de [BaseEvent](#baseevent) y por ende cuentan con los atributos y métodos definidos en estas clase base.
 
 > :bulb: Cada clase recibe un DTO en su constructor y este se encarga de validar que coincida con el tipo definido por cada evento.
 
 > :bulb: Todos los archivos `.js` que estén en la raíz de este folder se registraran automáticamente como objetos instanciables dentro de `window.FrontEvents` quedando disponibles a nivel global del navegador y bajo el key definido en cada clase en el atributo estático `eventName`.<br><br>Ej: `new FrontEvents.LandingPage(new FrontEventsDTOS.Pages())` creara una instancia del evento LandingPage.<br><br>Además cada `eventName` de cada clase se sumara en el arreglo de `window.FrontEventsEnabled` quedando disponibles a nivel global del navegador para validar si determinado evento esta disponible.
+
+##### [AutoLock](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/AutoLock.js)
+
+###### Data
+[AutoLockDTO](#autolockdto)
+
+###### eventName
+`AutoLock`
+
+###### Flujo
+> :warning: Este evento se emite cuando la propagacion de eventos de Backend es activada. En tal caso, el evento que se propaga desde el Backend es [UserAutoLockEvent](#userautolockevent).
+
+##### [AutoLockFront](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/AutoLockFront.js)
+
+###### Data
+[AutoLockFrontDTO](#autolockfrontdto)
+
+###### eventName
+`AutoLockFront`
+
+###### Flujo
+Usa el mismo flujo que el definido en el evento de Backend [UserAutoLockEvent](#userautolockevent) con el unico cambio que este se emite cuando se recibe respuesta correcta desde el Backend al envio del formulario.
+
+> :warning: Este evento se emite usando el flujo de `PendingEvents`. No se emite inmediatamente, sino que se guarda en el almacenamiento local del navegador y se emite en la siguiente carga de la pagina.
+
+##### [CasinoBet](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/CasinoBet.js)
+
+###### Data
+[CasinoDTO](#casinodto)
+
+###### eventName
+`CasinoBet`
+
+###### Flujo
+> :warning: Este evento se emite cuando la propagacion de eventos de Backend es activada. En tal caso, el evento que se propaga desde el Backend es [CasinoBetEvent](#casinobetevent).
+
+##### [DepositFront](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/DepositFront.js)
+
+###### Data
+[DepositFrontDTO](#depositfrontdto)
+
+###### eventName
+`DepositFront`
+
+###### Flujo
+Usa el mismo flujo que el definido en el evento de Backend [DepositEvent](#depositevent) con los siguientes cambios:
+* Se emite cuando se recibe respuesta correcta desde el Backend al envio del formulario y el formulario cuenta con un campo de monto `amount` .
+* La moneda se toma de la definida por el usuario en su sesion.
+> :warning: Este evento tiene mas razon de una intencion de deposito que un deposito exitoso, ya que no se valida si el deposito fue exitoso o no, solo se emite cuando se recibe respuesta correcta desde el Backend al envio del formulario.
+
+> :warning: Este evento se emite usando el flujo de `PendingEvents`. No se emite inmediatamente, sino que se guarda en el almacenamiento local del navegador y se emite en la siguiente carga de la pagina.
+
+##### [Home](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/Home.js)
+
+###### Data
+[PagesDTO](#pagesdto)
+
+###### eventName
+`Home`
+
+###### Flujo
+Se emite cuando se accede a la pagina de inicio del sitio que su `pathname` es `/`.
+
+##### [LandingPage](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/LandingPage.js)
+
+###### Data
+[PagesDTO](#pagesdto)
+
+###### eventName
+`LandingPage`
+
+###### Flujo
+Se emite cuando se accede a cualquier pagina del sitio que no sea el inicio, osea que su `pathname` no sea `/`.
+
+##### [LiveCasinoBet](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/LiveCasinoBet.js)
+
+###### Data
+[LiveCasinoDTO](#livecasinodto)
+
+###### eventName
+`LiveCasinoBet`
+
+###### Flujo
+> :warning: Este evento se emite cuando la propagacion de eventos de Backend es activada. En tal caso, el evento que se propaga desde el Backend es [LiveCasinoBetEvent](#livecasinobetevent).
+
+##### [LoginFrontSuccess](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/LoginFrontSuccess.js)
+
+###### Data
+[AuthenticationSuccessDTO](#authenticationsuccessdto)
+
+###### eventName
+`LoginFrontSuccess`
+
+###### Flujo
+Usa el mismo flujo que el definido en el evento de Backend [UserLoginEvent](#userloginevent) con el unico cambio que este se emite cuando se recibe respuesta correcta desde el Backend al envio del formulario.
+
+> :warning: Este evento se emite usando el flujo de `PendingEvents`. No se emite inmediatamente, sino que se guarda en el almacenamiento local del navegador y se emite en la siguiente carga de la pagina.
+
+##### [LoginSuccess](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/LoginSuccess.js)
+
+###### Data
+[LoginSuccessDTO](#loginsuccessdto)
+
+###### eventName
+`LoginSuccess`
+
+###### Flujo
+> :warning: Este evento se emite cuando la propagacion de eventos de Backend es activada. En tal caso, el evento que se propaga desde el Backend es [UserLoginEvent](#userloginevent).
+
+##### [OptOutCookies](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/OptOutCookies.js)
+
+###### Data
+[PagesDTO](#pagesdto)
+
+###### eventName
+`OptOutCookies`
+
+###### Flujo
+Se emite cuando se accede a la pagina de inicio del sitio que su `pathname` es `/` y que se ha enviado el parámetro `opt_out_cookies` con el valor `true`.
+
+##### [PaymentMethodsDeposit](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/PaymentMethodsDeposit.js)
+
+###### Data
+[PaymentMethodsDTO](#paymentmethodsdto)
+
+###### eventName
+`PaymentMethodsDeposit`
+
+###### Flujo
+> :warning: Este evento se emite cuando la propagacion de eventos de Backend es activada. En tal caso, el evento que se propaga desde el Backend es [DepositEvent](#depositevent).
+
+##### [RacebookBet](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/RacebookBet.js)
+
+###### Data
+[RacebookDTO](#racebookdto)
+
+###### eventName
+`RacebookBet`
+
+###### Flujo
+> :warning: Este evento se emite cuando la propagacion de eventos de Backend es activada. En tal caso, el evento que se propaga desde el Backend es [RacebookBetEvent](#racebookbetevent).
+
+##### [RegisterFrontSuccess](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/RegisterFrontSuccess.js)
+
+###### Data
+[AuthenticationSuccessDTO](#authenticationsuccessdto)
+
+###### eventName
+`RegisterFrontSuccess`
+
+###### Flujo
+Usa el mismo flujo que el definido en el evento de Backend [UserRegistrationEvent](#userregistrationevent) con el unico cambio que este se emite cuando se recibe respuesta correcta desde el Backend al envio del formulario.
+
+> :warning: Este evento se emite usando el flujo de `PendingEvents`. No se emite inmediatamente, sino que se guarda en el almacenamiento local del navegador y se emite en la siguiente carga de la pagina.
+
+##### [RegisterStart](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/RegisterStart.js)
+
+###### Data
+[RegisterStartDTO](#registerstartdto)
+
+###### eventName
+`RegisterStart`
+
+###### Flujo
+Este evento se emite cuando el usuario abre el formulario de registro en el sitio.
+
+##### [RegisterSuccess](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/RegisterSuccess.js)
+
+###### Data
+[RegisterSuccessDTO](#registersuccessdto)
+
+###### eventName
+`RegisterSuccess`
+
+###### Flujo
+> :warning: Este evento se emite cuando la propagacion de eventos de Backend es activada. En tal caso, el evento que se propaga desde el Backend es [UserRegistrationEvent](#userregistrationevent).
+
+##### [SportsbookBet](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/SportsbookBet.js)
+
+###### Data
+[SportsbookDTO](#sportsbookdto)
+
+###### eventName
+`SportsbookBet`
+
+###### Flujo
+> :warning: Este evento se emite cuando la propagacion de eventos de Backend es activada. En tal caso, el evento que se propaga desde el Backend es [SportsbookBetEvent](#sportsbookbetevent).
+
+##### [UserFirstDeposit](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/UserFirstDeposit.js)
+
+###### Data
+[UserFirstDepositDTO](#userfirstdepositdto)
+
+###### eventName
+`UserFirstDeposit`
+
+###### Flujo
+> :warning: Este evento se emite cuando la propagacion de eventos de Backend es activada. En tal caso, el evento que se propaga desde el Backend es [UserFirstDepositEvent](#userfirstdepositevent).
