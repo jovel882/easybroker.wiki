@@ -7,6 +7,7 @@ Son lo eventos gestionados en el Backend y están bajo las funcionalidades de La
 Las partes mas relevantes son:
 
 ### Data para eventos.
+***
 Bajo el path `app\EventsData` esta ubicadas las clases que definen la data necesaria para despachar los eventos.
 
 #### Elementos Base
