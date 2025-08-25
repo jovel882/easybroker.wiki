@@ -255,115 +255,6 @@ Clase base abstracta desde la cual hacer extender las demás clases de eventos c
 ##### [UserQueuedEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserQueuedEvent.php)
 Clase base abstracta que extiende de [BaseQueuedEvent](#basequeuedevent) y que esta destinada a ser extendida por las clases para eventos que cuenten con relación con la entidad de `Usuario` con un atributo común para compartir.
 
-### Service Provider
-En el [EventServiceProvider](https://github.com/micasino/site/blob/master/app/Providers/EventServiceProvider.php) se definen los suscriptores que se utilizan y están activos en el flujo de envió de eventos en el atributo `subscribe`.
-
-### Subscribers
-Se usan los suscriptores de eventos para poder aprovechar la naturaleza de esto y bajo una misma clase encapsular el trabajo hacia varios eventos que puedan llegara a tener sentido que convivan juntos. Estos están bajo el path `app\Listeners` y el sufijo `Subscriber`.
-
-#### Clases
-
-##### [CaptainUpSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/CaptainUpSubscriber.php)
-Clase que suscribe y envia los eventos a CaptainUp.
-
-###### Eventos
-* [CasinoBetEvent](#casinobetevent)
-* [CasinoRefundEvent](#casinorefundevent)
-* [CasinoWinEvent](#casinowinevent)
-* [CasinoWinRollbackEvent](#casinowinrollbackevent)
-* [LiveCasinoBetEvent](#livecasinobetevent)
-* [LiveCasinoRefundEvent](#livecasinorefundevent)
-* [LiveCasinoWinEvent](#livecasinowinevent)
-* [DepositEvent](#depositevent)
-* [WithdrawalEvent](#withdrawalevent)
-* [RacebookBetEvent](#racebookbetevent)
-* [RacebookRefundEvent](#racebookrefundevent)
-* [RacebookWinEvent](#racebookwinevent)
-* [SportsbookBetEvent](#sportsbookbetevent)
-* [SportsbookCashoutEvent](#sportsbookcashoutevent)
-* [SportsbookLossEvent](#sportsbooklossevent)
-* [SportsbookRefundEvent](#sportsbookrefundevent)
-* [SportsbookWinEvent](#sportsbookwinevent)
-* [UserFirstDepositEvent](#userfirstdepositevent)
-* [UserLoginEvent](#userloginevent)
-* [UserPasswordChangeEvent](#userpasswordchangeevent)
-* [UserRegistrationEvent](#userregistrationevent)
-* [UserSessionAlertChangeEvent](#usersessionalertchangeevent)
-* [UserSessionLimitChangeDelayedEvent](#usersessionlimitchangedelayedevent)
-* [UserSessionLimitChangeEvent](#usersessionlimitchangeevent)
-* [UserSpendingLimitsChangeDelayedEvent](#userspendinglimitschangedelayedevent)
-* [UserSpendingLimitsChangeEvent](#userspendinglimitschangeevent)
-* [UserUpdateEvent](#userupdateevent)
-
-##### [FrontEventSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/FrontEventSubscriber.php)
-Clase que suscribe y guarda en BD los eventos para que luego se propaguen hacia el frontend.
-
-###### Eventos
-* [CasinoBetEvent](#casinobetevent)
-* [LiveCasinoBetEvent](#livecasinobetevent)
-* [DepositEvent](#depositevent)
-* [RacebookBetEvent](#racebookbetevent)
-* [SportsbookBetEvent](#sportsbookbetevent)
-* [UserFirstDepositEvent](#userfirstdepositevent)
-* [UserLoginEvent](#userloginevent)
-* [UserRegistrationEvent](#userregistrationevent)
-
-##### [MetaMapSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/MetaMapSubscriber.php)
-Clase que subcribe el evento [UserRegistrationEvent](#userregistrationevent) y solicita los datos de usuario a MetaMap atraves de webhook.
-
-
-##### [OptimoveSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/OptimoveSubscriber.php)
-Clase que subcribe y envia los eventos a Optimove.
-
-###### Eventos
-* [CasinoBetEvent](#casinobetevent)
-* [CasinoRefundEvent](#casinorefundevent)
-* [CasinoWinEvent](#casinowinevent)
-* [CasinoWinRollbackEvent](#casinowinrollbackevent)
-* [LiveCasinoBetEvent](#livecasinobetevent)
-* [LiveCasinoRefundEvent](#livecasinorefundevent)
-* [LiveCasinoWinEvent](#livecasinowinevent)
-* [DepositEvent](#depositevent)
-* [WithdrawalEvent](#withdrawalevent)
-* [RacebookBetEvent](#racebookbetevent)
-* [RacebookRefundEvent](#racebookrefundevent)
-* [RacebookWinEvent](#racebookwinevent)
-* [SportsbookBetEvent](#sportsbookbetevent)
-* [SportsbookCashoutEvent](#sportsbookcashoutevent)
-* [SportsbookLossEvent](#sportsbooklossevent)
-* [SportsbookRefundEvent](#sportsbookrefundevent)
-* [SportsbookWinEvent](#sportsbookwinevent)
-* [UserFirstDepositEvent](#userfirstdepositevent)
-* [UserLoginEvent](#userloginevent)
-* [UserPasswordChangeEvent](#userpasswordchangeevent)
-* [UserRegistrationEvent](#userregistrationevent)
-* [UserSessionAlertChangeEvent](#usersessionalertchangeevent)
-* [UserSessionLimitChangeDelayedEvent](#usersessionlimitchangedelayedevent)
-* [UserSessionLimitChangeEvent](#usersessionlimitchangeevent)
-* [UserSpendingLimitsChangeDelayedEvent](#userspendinglimitschangedelayedevent)
-* [UserSpendingLimitsChangeEvent](#userspendinglimitschangeevent)
-* [UserUpdateEvent](#userupdateevent)
-
-##### [UserLimitsSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/UserLimitsSubscriber.php)
-Clase que subcribe y gestiona los eventos relacionados con los límites de usuario para aplicar las restricciones correspondientes en la plataforma inmediatamente.
-
-###### Eventos
-* [UserSessionAlertChangeEvent](#usersessionalertchangeevent)
-* [UserSessionLimitChangeEvent](#usersessionlimitchangeevent)
-* [UserSpendingLimitsChangeEvent](#userspendinglimitschangeevent)
-
-##### [UserLimitsDelayedSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/UserLimitsDelayedSubscriber.php)
-Clase que subcribe y gestiona los eventos relacionados con los límites de usuario para aplicar las restricciones correspondientes en la plataforma con un retraso de 24 horas.
-
-###### Eventos
-* [UserSessionLimitChangeDelayedEvent](#usersessionlimitchangedelayedevent)
-* [UserSpendingLimitsChangeDelayedEvent](#userspendinglimitschangedelayedevent)
-
-### Enum
-En el path `app\Services\Shared\SendEvents` se encuentra la clase [Events.php](https://github.com/micasino/site/blob/master/app/Services/Shared/SendEvents/Events.php) que sirve como enum para:
-* Aloja todos los nombres de los eventos, usados por ejemplo en los métodos `broadcastAs` de las clases de los eventos.
-* Mapea estos nombres de eventos con su clase de evento correspondiente para poder ser registradas en los subcribers.
-
 ### Eventos actuales.
 
 > :bulb: Todas estas clases extienden de [UserQueuedEvent](#userqueuedevent) que a su vez extiende de [BaseQueuedEvent](#basequeuedevent) y por ende cuentan con los atributos y métodos definidos en estas clases base.
@@ -635,6 +526,115 @@ Acción o escenario donde una apuesta deportiva es reembolsada al usuario.
 Acción de realizar una apuesta deportiva y ganar.
 
 ![SportsbookWinEvent.jpg](https://drive.google.com/uc?export=view&id=1juvVXX5sioFBJlbL6g0-S91k4gCWYsDu)
+
+### Service Provider
+En el [EventServiceProvider](https://github.com/micasino/site/blob/master/app/Providers/EventServiceProvider.php) se definen los suscriptores que se utilizan y están activos en el flujo de envió de eventos en el atributo `subscribe`.
+
+### Subscribers
+Se usan los suscriptores de eventos para poder aprovechar la naturaleza de esto y bajo una misma clase encapsular el trabajo hacia varios eventos que puedan llegara a tener sentido que convivan juntos. Estos están bajo el path `app\Listeners` y el sufijo `Subscriber`.
+
+#### Clases
+
+##### [CaptainUpSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/CaptainUpSubscriber.php)
+Clase que suscribe y envia los eventos a CaptainUp.
+
+###### Eventos
+* [CasinoBetEvent](#casinobetevent)
+* [CasinoRefundEvent](#casinorefundevent)
+* [CasinoWinEvent](#casinowinevent)
+* [CasinoWinRollbackEvent](#casinowinrollbackevent)
+* [LiveCasinoBetEvent](#livecasinobetevent)
+* [LiveCasinoRefundEvent](#livecasinorefundevent)
+* [LiveCasinoWinEvent](#livecasinowinevent)
+* [DepositEvent](#depositevent)
+* [WithdrawalEvent](#withdrawalevent)
+* [RacebookBetEvent](#racebookbetevent)
+* [RacebookRefundEvent](#racebookrefundevent)
+* [RacebookWinEvent](#racebookwinevent)
+* [SportsbookBetEvent](#sportsbookbetevent)
+* [SportsbookCashoutEvent](#sportsbookcashoutevent)
+* [SportsbookLossEvent](#sportsbooklossevent)
+* [SportsbookRefundEvent](#sportsbookrefundevent)
+* [SportsbookWinEvent](#sportsbookwinevent)
+* [UserFirstDepositEvent](#userfirstdepositevent)
+* [UserLoginEvent](#userloginevent)
+* [UserPasswordChangeEvent](#userpasswordchangeevent)
+* [UserRegistrationEvent](#userregistrationevent)
+* [UserSessionAlertChangeEvent](#usersessionalertchangeevent)
+* [UserSessionLimitChangeDelayedEvent](#usersessionlimitchangedelayedevent)
+* [UserSessionLimitChangeEvent](#usersessionlimitchangeevent)
+* [UserSpendingLimitsChangeDelayedEvent](#userspendinglimitschangedelayedevent)
+* [UserSpendingLimitsChangeEvent](#userspendinglimitschangeevent)
+* [UserUpdateEvent](#userupdateevent)
+
+##### [FrontEventSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/FrontEventSubscriber.php)
+Clase que suscribe y guarda en BD los eventos para que luego se propaguen hacia el frontend.
+
+###### Eventos
+* [CasinoBetEvent](#casinobetevent)
+* [LiveCasinoBetEvent](#livecasinobetevent)
+* [DepositEvent](#depositevent)
+* [RacebookBetEvent](#racebookbetevent)
+* [SportsbookBetEvent](#sportsbookbetevent)
+* [UserFirstDepositEvent](#userfirstdepositevent)
+* [UserLoginEvent](#userloginevent)
+* [UserRegistrationEvent](#userregistrationevent)
+
+##### [MetaMapSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/MetaMapSubscriber.php)
+Clase que subcribe el evento [UserRegistrationEvent](#userregistrationevent) y solicita los datos de usuario a MetaMap atraves de webhook.
+
+
+##### [OptimoveSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/OptimoveSubscriber.php)
+Clase que subcribe y envia los eventos a Optimove.
+
+###### Eventos
+* [CasinoBetEvent](#casinobetevent)
+* [CasinoRefundEvent](#casinorefundevent)
+* [CasinoWinEvent](#casinowinevent)
+* [CasinoWinRollbackEvent](#casinowinrollbackevent)
+* [LiveCasinoBetEvent](#livecasinobetevent)
+* [LiveCasinoRefundEvent](#livecasinorefundevent)
+* [LiveCasinoWinEvent](#livecasinowinevent)
+* [DepositEvent](#depositevent)
+* [WithdrawalEvent](#withdrawalevent)
+* [RacebookBetEvent](#racebookbetevent)
+* [RacebookRefundEvent](#racebookrefundevent)
+* [RacebookWinEvent](#racebookwinevent)
+* [SportsbookBetEvent](#sportsbookbetevent)
+* [SportsbookCashoutEvent](#sportsbookcashoutevent)
+* [SportsbookLossEvent](#sportsbooklossevent)
+* [SportsbookRefundEvent](#sportsbookrefundevent)
+* [SportsbookWinEvent](#sportsbookwinevent)
+* [UserFirstDepositEvent](#userfirstdepositevent)
+* [UserLoginEvent](#userloginevent)
+* [UserPasswordChangeEvent](#userpasswordchangeevent)
+* [UserRegistrationEvent](#userregistrationevent)
+* [UserSessionAlertChangeEvent](#usersessionalertchangeevent)
+* [UserSessionLimitChangeDelayedEvent](#usersessionlimitchangedelayedevent)
+* [UserSessionLimitChangeEvent](#usersessionlimitchangeevent)
+* [UserSpendingLimitsChangeDelayedEvent](#userspendinglimitschangedelayedevent)
+* [UserSpendingLimitsChangeEvent](#userspendinglimitschangeevent)
+* [UserUpdateEvent](#userupdateevent)
+
+##### [UserLimitsSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/UserLimitsSubscriber.php)
+Clase que subcribe y gestiona los eventos relacionados con los límites de usuario para aplicar las restricciones correspondientes en la plataforma inmediatamente.
+
+###### Eventos
+* [UserSessionAlertChangeEvent](#usersessionalertchangeevent)
+* [UserSessionLimitChangeEvent](#usersessionlimitchangeevent)
+* [UserSpendingLimitsChangeEvent](#userspendinglimitschangeevent)
+
+##### [UserLimitsDelayedSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/UserLimitsDelayedSubscriber.php)
+Clase que subcribe y gestiona los eventos relacionados con los límites de usuario para aplicar las restricciones correspondientes en la plataforma con un retraso de 24 horas.
+
+###### Eventos
+* [UserSessionLimitChangeDelayedEvent](#usersessionlimitchangedelayedevent)
+* [UserSpendingLimitsChangeDelayedEvent](#userspendinglimitschangedelayedevent)
+
+### Enum
+En el path `app\Services\Shared\SendEvents` se encuentra la clase [Events.php](https://github.com/micasino/site/blob/master/app/Services/Shared/SendEvents/Events.php) que sirve como enum para:
+* Aloja todos los nombres de los eventos, usados por ejemplo en los métodos `broadcastAs` de las clases de los eventos.
+* Mapea estos nombres de eventos con su clase de evento correspondiente para poder ser registradas en los subcribers.
 
 ## Eventos de Frontend.
 Son lo eventos gestionados en el Frontend con la arquitectura basada en un Bus de eventos para su propagación y gestión.
