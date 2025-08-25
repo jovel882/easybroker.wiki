@@ -1,14 +1,12 @@
 # Eventos
 A continuación encontrara la documentación referente al manejo de eventos en `site`, actualmente esta separado en:
 
-<div style="margin-left: 20px">
-
-## Eventos de Backend.
+## &nbsp;&nbsp;&nbsp;&nbsp;Eventos de Backend.
 Son lo eventos gestionados en el Backend y están bajo las funcionalidades de Laravel de [Eventos](https://laravel.com/docs/events) con la arquitectura basada en POO para lograr encapsular y reutilizar funcionalidades.
 
 Las partes mas relevantes son:
 
-### Data para eventos.
+### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data para eventos.
 Bajo el path `app\EventsData` esta ubicadas las clases que definen la data necesaria para despachar los eventos.
 
 #### Elementos Base
@@ -240,7 +238,7 @@ Clase con la data necesaria para el evento [UserUpdateEvent](#userupdateevent).
 * Data
     * [UserEventData](#usereventdata) `userData`
     * **_bool_** `receiveNotifications`
-### Eventos
+### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Eventos
 Bajo el path `app\Events` esta ubicadas las clases que definen los eventos.
 
 #### Elementos Base
@@ -257,7 +255,7 @@ Clase base abstracta desde la cual hacer extender las demás clases de eventos c
 ##### [UserQueuedEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserQueuedEvent.php)
 Clase base abstracta que extiende de [BaseQueuedEvent](#basequeuedevent) y que esta destinada a ser extendida por las clases para eventos que cuenten con relación con la entidad de `Usuario` con un atributo común para compartir.
 
-### Eventos actuales.
+### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Eventos actuales.
 
 > :bulb: Todas estas clases extienden de [UserQueuedEvent](#userqueuedevent) que a su vez extiende de [BaseQueuedEvent](#basequeuedevent) y por ende cuentan con los atributos y métodos definidos en estas clases base.
 
@@ -544,10 +542,10 @@ Acción de realizar una apuesta deportiva y ganar.
 
 ![SportsbookWinEvent.jpg](https://drive.google.com/uc?export=view&id=1juvVXX5sioFBJlbL6g0-S91k4gCWYsDu)
 
-### Service Provider
+### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Service Provider
 En el [EventServiceProvider](https://github.com/micasino/site/blob/master/app/Providers/EventServiceProvider.php) se definen los suscriptores que se utilizan y están activos en el flujo de envió de eventos en el atributo `subscribe`.
 
-### Subscribers
+### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Subscribers
 Se usan los suscriptores de eventos para poder aprovechar la naturaleza de esto y bajo una misma clase encapsular el trabajo hacia varios eventos que puedan llegara a tener sentido que convivan juntos. Estos están bajo el path `app\Listeners` y el sufijo `Subscriber`.
 
 #### Clases
@@ -648,22 +646,20 @@ Clase que suscribe y gestiona los eventos relacionados con los límites de usuar
 * [UserSessionLimitChangeDelayedEvent](#usersessionlimitchangedelayedevent)
 * [UserSpendingLimitsChangeDelayedEvent](#userspendinglimitschangedelayedevent)
 
-### Enum
+### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Enum
 En el path `app\Services\Shared\SendEvents` se encuentra la clase [Events.php](https://github.com/micasino/site/blob/master/app/Services/Shared/SendEvents/Events.php) que sirve como enum para:
 * Aloja todos los nombres de los eventos, usados por ejemplo en los métodos `broadcastAs` de las clases de los eventos.
 * Mapea estos nombres de eventos con su clase de evento correspondiente para poder ser registradas en los subcribers.
 
-</div>
-
-## Eventos de Frontend.
+## &nbsp;&nbsp;&nbsp;&nbsp;Eventos de Frontend.
 Son lo eventos gestionados en el Frontend con la arquitectura basada en un Bus de eventos para su propagación y gestión.
 
 Las partes mas relevantes son:
 
-### Bus de eventos.
+### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Bus de eventos.
 La clase [EventBus](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/EventBus.js) implementa un sistema de gestión de eventos personalizado para el Frontend, permitiendo la suscripción, emisión y eliminación de listeners para eventos específicos.
 
-### Recursos.
+### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Recursos.
 
 #### Diagrama de secuencia.
 ![Diagrama_Bus_De_Eventos.jpg](https://drive.google.com/uc?export=view&id=1G8QZ1GiUPf4P4Dsh07uWauyhxMFpP35o)
@@ -713,7 +709,7 @@ Se cuenta con el método `off` para de suscribir un listener de un evento espec�
 EventBus.off(id);
 ```
 
-### Inicialización y Empaquetado del Sistema de Eventos Frontend.
+### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Inicialización y Empaquetado del Sistema de Eventos Frontend.
 El archivo [event-bus.js](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/event-bus.js) configura el sistema de eventos del Frontend, cargando dinámicamente módulos de eventos, DTOs y suscriptores, y exponiendo el bus de eventos globalmente. Además, su integración y empaquetado están gestionados por Webpack y Laravel Mix, como se define en [commons.mix.js](https://github.com/micasino/site/blob/master/webpack/commons.mix.js).
 
 #### FrontEvents
@@ -763,7 +759,7 @@ Creara una instancia del subscriber [GeniusSportsMedia](#geniussportsmedia).
 #### EventBus
 Referencia global al [bus de eventos](#eventbus) bajo `window.EventBus`, permitiendo la suscripción y emisión de eventos desde cualquier parte de la aplicación.
 
-### DTOS para eventos.
+### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DTOS para eventos.
 Bajo el path `resources\assets\commons\js\event-bus\dtos` están ubicadas las clases que definen la data necesaria para despachar los eventos.
 
 #### Elementos Base
@@ -946,7 +942,7 @@ Clase con la data necesaria para el evento [UserFirstDeposit](https://github.com
     * **_int_** `providerId`
 * dtoName
     * `UserFirstDeposit`
-### Eventos.
+### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Eventos.
 Bajo el path `resources\assets\commons\js\event-bus\events` están ubicadas las clases que definen los eventos.
 
 #### Elementos Base
@@ -1161,7 +1157,7 @@ Este evento se emite cuando el usuario abre el formulario de registro en el siti
 ###### Flujo
 > :warning: Este evento se emite cuando la [propagación de eventos de Backend](#propagación-de-eventos-del-backend-al-frontend) es activada. En tal caso, el evento que se propaga desde el Backend es [UserFirstDepositEvent](#userfirstdepositevent).
 
-### Subscribers.
+### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Subscribers.
 Bajo el path `resources\assets\commons\js\event-bus\subscribers` están ubicadas las clases que definen los subcribers para oír eventos definidos por cada uno y realizar acciones basadas en dichos eventos.
 
 #### Elementos Base
@@ -1250,7 +1246,7 @@ Clase que suscribe y envia los eventos a Google Analytics.
 ###### [EventMap](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/subscribers/GoogleAnalytics/EventMap.js)
 Arreglo de objetos que definen los eventos del Frontend que se quieren oír.
 
-### Gestión de Eventos diferida.
+### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gestión de Eventos diferida.
 Se cuenta con una clase para almacenar y emitir eventos del Frontend que persiste temporalmente, utilizando `sessionStorage` como mecanismo de almacenamiento.
 
 #### [PendingFrontEvents](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/PendingFrontEvents.js)
@@ -1303,10 +1299,10 @@ PendingFrontEvents.emitAll();
 ```
 Esto emitirá todos los eventos pendientes.
 
-## Propagación de eventos del Backend al Frontend.
+## &nbsp;&nbsp;&nbsp;&nbsp;Propagación de eventos del Backend al Frontend.
 Se diseño un mecanismo para propagar eventos del Backend al Frontend.
 
-### Recursos.
+### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Recursos.
 
 #### Diagrama de secuencia.
 ![Propuesta-Propagacion_Eventos_Back.jpg](https://drive.google.com/uc?export=view&id=18S6VqjQ4PfIdDwzb_d43_Vp-PmWLbjiT)
@@ -1319,10 +1315,10 @@ Se diseño un mecanismo para propagar eventos del Backend al Frontend.
 
 Las partes mas relevantes son:
 
-### Configuración de propagación.
+### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Configuración de propagación.
 Se cuenta con una configuración bajo el flujo de configuraciones de la aplicación para activar o desactivar la propagación de eventos del Backend al Frontend, esta se usa en el flujo para validar si se deben realizar las acciones necesarias o no. La key de la configuración es `propagation_back_end_events` y la valor es `true` o `false`.
 
-### Guardar eventos en BD.
+### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Guardar eventos en BD.
 
 #### Subscriber.
 Tenemos el [FrontEventSubscriber](#fronteventsubscriber) que se encarga de suscribir y guardar los eventos en BD relacionando el usuario  y la data de cada evento.
@@ -1337,7 +1333,7 @@ En BD se guardan los eventos en el tabla `front_events` y se genero el modelo `F
 * `event_name`: Nombre del evento emitido tomado del metodo `eventName` de cada clase de evento.
 * `data`: Datos del evento emitido tomados de la clase de eventos.
 
-### Tomar los eventos en BD en cada carga de página.
+### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Tomar los eventos en BD en cada carga de página.
 Tenemos un `ViewComposer` [FrontEventComposer](https://github.com/micasino/site/blob/master/app/View/Composers/FrontEventComposer.php) que se encarga:
 
 * Ejecutarse solo cuando se carga la página, ósea cuando se cargue el balde [template](https://github.com/micasino/site/blob/master/resources/views/template.blade.php).
@@ -1346,7 +1342,7 @@ Tenemos un `ViewComposer` [FrontEventComposer](https://github.com/micasino/site/
     * Los pasa a la vista bajo el key `events_front`.
 * Eliminar los eventos una vez obtenidos para evitar duplicados en futuras cargas de página.
 
-### Enviar los eventos al Frontend.
+### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Enviar los eventos al Frontend.
 
 #### Blade [backend-events](https://github.com/micasino/site/blob/master/resources/views/scripts/external/backend-events.blade.php)
 Tenemos el Blade que se encarga de validar si el arreglo `$events_front` cuenta datos y en incluir el script javascript [BackendEvents](#backendevents) necesario para procesar y propagar los eventos en el Frontend.
