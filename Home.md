@@ -1141,7 +1141,7 @@ Se cuenta con el método `emit` para emitir un evento a todos los listeners regi
 EventBus.emit(new FrontEvents.LandingPage(new FrontEventsDTOS.Pages()));
 ```
 
-#### Subsccribirse a eventos.
+#### Suscribirse a eventos.
 Se cuenta con el método `on` para registra un listener para un evento específico.
 
 * Parametros:
