@@ -968,7 +968,7 @@ Clase base que no se puede instanciar directamente y esta pensada para hacer ext
 `AutoLock`
 
 ###### Flujo
-> :warning: Este evento se emite cuando la propagación de eventos de Backend es activada. En tal caso, el evento que se propaga desde el Backend es [UserAutoLockEvent](#userautolockevent).
+> :warning: Este evento se emite cuando la [propagación de eventos de Backend](#propagación-de-eventos-del-backend-al-frontend) es activada. En tal caso, el evento que se propaga desde el Backend es [UserAutoLockEvent](#userautolockevent).
 
 ##### [AutoLockFront](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/AutoLockFront.js)
 
@@ -992,7 +992,7 @@ Usa el mismo flujo que el definido en el evento de Backend [UserAutoLockEvent](#
 `CasinoBet`
 
 ###### Flujo
-> :warning: Este evento se emite cuando la propagación de eventos de Backend es activada. En tal caso, el evento que se propaga desde el Backend es [CasinoBetEvent](#casinobetevent).
+> :warning: Este evento se emite cuando la [propagación de eventos de Backend](#propagación-de-eventos-del-backend-al-frontend) es activada. En tal caso, el evento que se propaga desde el Backend es [CasinoBetEvent](#casinobetevent).
 
 ##### [DepositFront](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/DepositFront.js)
 
@@ -1041,7 +1041,7 @@ Se emite cuando se accede a cualquier pagina del sitio que no sea el inicio, ós
 `LiveCasinoBet`
 
 ###### Flujo
-> :warning: Este evento se emite cuando la propagación de eventos de Backend es activada. En tal caso, el evento que se propaga desde el Backend es [LiveCasinoBetEvent](#livecasinobetevent).
+> :warning: Este evento se emite cuando la [propagación de eventos de Backend](#propagación-de-eventos-del-backend-al-frontend) es activada. En tal caso, el evento que se propaga desde el Backend es [LiveCasinoBetEvent](#livecasinobetevent).
 
 ##### [LoginFrontSuccess](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/LoginFrontSuccess.js)
 
@@ -1065,7 +1065,7 @@ Usa el mismo flujo que el definido en el evento de Backend [UserLoginEvent](#use
 `LoginSuccess`
 
 ###### Flujo
-> :warning: Este evento se emite cuando la propagación de eventos de Backend es activada. En tal caso, el evento que se propaga desde el Backend es [UserLoginEvent](#userloginevent).
+> :warning: Este evento se emite cuando la [propagación de eventos de Backend](#propagación-de-eventos-del-backend-al-frontend) es activada. En tal caso, el evento que se propaga desde el Backend es [UserLoginEvent](#userloginevent).
 
 ##### [OptOutCookies](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/OptOutCookies.js)
 
@@ -1087,7 +1087,7 @@ Se emite cuando se accede a la pagina de inicio del sitio que su `pathname` es `
 `PaymentMethodsDeposit`
 
 ###### Flujo
-> :warning: Este evento se emite cuando la propagación de eventos de Backend es activada. En tal caso, el evento que se propaga desde el Backend es [DepositEvent](#depositevent).
+> :warning: Este evento se emite cuando la [propagación de eventos de Backend](#propagación-de-eventos-del-backend-al-frontend) es activada. En tal caso, el evento que se propaga desde el Backend es [DepositEvent](#depositevent).
 
 ##### [RacebookBet](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/RacebookBet.js)
 
@@ -1098,7 +1098,7 @@ Se emite cuando se accede a la pagina de inicio del sitio que su `pathname` es `
 `RacebookBet`
 
 ###### Flujo
-> :warning: Este evento se emite cuando la propagación de eventos de Backend es activada. En tal caso, el evento que se propaga desde el Backend es [RacebookBetEvent](#racebookbetevent).
+> :warning: Este evento se emite cuando la [propagación de eventos de Backend](#propagación-de-eventos-del-backend-al-frontend) es activada. En tal caso, el evento que se propaga desde el Backend es [RacebookBetEvent](#racebookbetevent).
 
 ##### [RegisterFrontSuccess](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/RegisterFrontSuccess.js)
 
@@ -1133,7 +1133,7 @@ Este evento se emite cuando el usuario abre el formulario de registro en el siti
 `RegisterSuccess`
 
 ###### Flujo
-> :warning: Este evento se emite cuando la propagación de eventos de Backend es activada. En tal caso, el evento que se propaga desde el Backend es [UserRegistrationEvent](#userregistrationevent).
+> :warning: Este evento se emite cuando la [propagación de eventos de Backend](#propagación-de-eventos-del-backend-al-frontend) es activada. En tal caso, el evento que se propaga desde el Backend es [UserRegistrationEvent](#userregistrationevent).
 
 ##### [SportsbookBet](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/SportsbookBet.js)
 
@@ -1144,7 +1144,7 @@ Este evento se emite cuando el usuario abre el formulario de registro en el siti
 `SportsbookBet`
 
 ###### Flujo
-> :warning: Este evento se emite cuando la propagación de eventos de Backend es activada. En tal caso, el evento que se propaga desde el Backend es [SportsbookBetEvent](#sportsbookbetevent).
+> :warning: Este evento se emite cuando la [propagación de eventos de Backend](#propagación-de-eventos-del-backend-al-frontend) es activada. En tal caso, el evento que se propaga desde el Backend es [SportsbookBetEvent](#sportsbookbetevent).
 
 ##### [UserFirstDeposit](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/UserFirstDeposit.js)
 
@@ -1155,7 +1155,7 @@ Este evento se emite cuando el usuario abre el formulario de registro en el siti
 `UserFirstDeposit`
 
 ###### Flujo
-> :warning: Este evento se emite cuando la propagación de eventos de Backend es activada. En tal caso, el evento que se propaga desde el Backend es [UserFirstDepositEvent](#userfirstdepositevent).
+> :warning: Este evento se emite cuando la [propagación de eventos de Backend](#propagación-de-eventos-del-backend-al-frontend) es activada. En tal caso, el evento que se propaga desde el Backend es [UserFirstDepositEvent](#userfirstdepositevent).
 
 ### Subscribers.
 Bajo el path `resources\assets\commons\js\event-bus\subscribers` están ubicadas las clases que definen los subcribers para oír eventos definidos por cada uno y realizar acciones basadas en dichos eventos.
