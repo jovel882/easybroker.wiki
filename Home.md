@@ -1,17 +1,19 @@
-# Eventos
 ***
+# Eventos
 A continuación encontrara la documentación referente al manejo de eventos en `site`, actualmente esta separado en:
 
-## &nbsp;&nbsp;&nbsp;&nbsp;Eventos de Backend.
 ***
+## &nbsp;&nbsp;&nbsp;&nbsp;Eventos de Backend.
 Son lo eventos gestionados en el Backend y están bajo las funcionalidades de Laravel de [Eventos](https://laravel.com/docs/events) con la arquitectura basada en POO para lograr encapsular y reutilizar funcionalidades.
 
 Las partes mas relevantes son:
 
+***
 ### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data para eventos.
 ***
 Bajo el path `app\EventsData` esta ubicadas las clases que definen la data necesaria para despachar los eventos.
 
+***
 #### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Elementos Base
 ***
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[BaseEventData](https://github.com/micasino/site/blob/master/app/EventsData/BaseEventData.php)
@@ -21,6 +23,7 @@ Clase base abstracta que extiende de [BaseEventData](#baseeventdata) y que esta 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[EventDataInterface](https://github.com/micasino/site/blob/master/app/EventsData/EventDataInterface.php)
 Interface para hacer cumplir con el contrato por parte de cualquier clase de data para eventos.
 
+***
 #### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Clases
 ***
 
@@ -28,6 +31,7 @@ Interface para hacer cumplir con el contrato por parte de cualquier clase de dat
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CaptainUp
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[CaptainUpData](https://github.com/micasino/site/blob/master/app/EventsData/CaptainUp/CaptainUpData.php)
 ***
 Clase que extiende de [UserEventData](#usereventdata) se usa para envolver la data de los eventos y sumarle la configuración del proveedor en el [CaptainUpSubscriber](#captainupsubscriber).
@@ -36,6 +40,7 @@ Clase que extiende de [UserEventData](#usereventdata) se usa para envolver la da
     * [UserEventData](#usereventdata) `baseEventData`
     * [Configuration](https://github.com/micasino/site/blob/master/app/Services/CaptainUp/Dtos/Configuration.php) `config`
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[UserSessionAlertChangeEventData](https://github.com/micasino/site/blob/master/app/EventsData/CaptainUp/UserSessionAlertChangeEventData.php)
 ***
 Clase que extiende de la original [UserSessionAlertChangeEventData](#usersessionalertchangeeventdata) y se usa para sobrescribir la data de este evento y sumarle la configuración del proveedor en el [CaptainUpSubscriber](#captainupsubscriber).
@@ -43,6 +48,7 @@ Clase que extiende de la original [UserSessionAlertChangeEventData](#usersession
 * Data
     * [CaptainUpData](#captainupdata) `captainUpData`
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[UserSessionLimitChangeEventData](https://github.com/micasino/site/blob/master/app/EventsData/CaptainUp/UserSessionLimitChangeEventData.php)
 ***
 Clase que extiende de la original [UserSessionLimitChangeEventData](#usersessionlimitchangeeventdata) y se usa para sobrescribir la data de este evento y sumarle la configuración del proveedor en el [CaptainUpSubscriber](#captainupsubscriber).
@@ -50,6 +56,7 @@ Clase que extiende de la original [UserSessionLimitChangeEventData](#usersession
 * Data
     * [CaptainUpData](#captainupdata) `captainUpData`
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[UserSpendingLimitsChangeEventData](https://github.com/micasino/site/blob/master/app/EventsData/CaptainUp/UserSpendingLimitsChangeEventData.php)
 ***
 Clase que extiende de la original [UserSpendingLimitsChangeEventData](#userspendinglimitschangeeventdata) y se usa para sobrescribir la data de este evento y sumarle la configuración del proveedor en el [CaptainUpSubscriber](#captainupsubscriber).
@@ -59,6 +66,7 @@ Clase que extiende de la original [UserSpendingLimitsChangeEventData](#userspend
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Casino
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[CasinoEventData](https://github.com/micasino/site/blob/master/app/EventsData/Casino/CasinoEventData.php)
 ***
 Clase con la data necesaria para los eventos de `Casino` que extienden de la clase base [CasinoEvent](https://github.com/micasino/site/blob/master/app/Events/Casino/CasinoEvent.php).
@@ -81,6 +89,7 @@ Clase con la data necesaria para los eventos de `Casino` que extienden de la cla
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LiveCasino
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[LiveCasinoEventData](https://github.com/micasino/site/blob/master/app/EventsData/LiveCasino/LiveCasinoEventData.php)
 ***
 Clase con la data necesaria para los eventos de `LiveCasino` que extienden de la clase base [LiveCasinoEvent](https://github.com/micasino/site/blob/master/app/Events/LiveCasino/LiveCasinoEvent.php).
@@ -103,6 +112,7 @@ Clase con la data necesaria para los eventos de `LiveCasino` que extienden de la
     * **_?object_** `walletResponse`
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Optimove
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[OptimoveData](https://github.com/micasino/site/blob/master/app/EventsData/Optimove/OptimoveData.php)
 ***
 Clase que extiende de [UserEventData](#usereventdata) se usa para envolver la data de los eventos y sumarle la configuración del proveedor en el [OptimoveSubscriber](#optimovesubscriber).
@@ -111,6 +121,7 @@ Clase que extiende de [UserEventData](#usereventdata) se usa para envolver la da
     * [UserEventData](#usereventdata) `baseEventData`
     * [Configuration](https://github.com/micasino/site/blob/master/app/Services/Optimove/SendEvent/Configuration.php) `config`
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[UserSessionAlertChangeEventData](https://github.com/micasino/site/blob/master/app/EventsData/Optimove/UserSessionAlertChangeEventData.php)
 ***
 Clase que extiende de la original [UserSessionAlertChangeEventData](#usersessionalertchangeeventdata) y se usa para sobrescribir la data de este evento y sumarle la configuración del proveedor en el [OptimoveSubscriber](#optimovesubscriber).
@@ -118,6 +129,7 @@ Clase que extiende de la original [UserSessionAlertChangeEventData](#usersession
 * Data
     * [OptimoveData](#optimovedata) `optimoveData`
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[UserSessionLimitChangeEventData](https://github.com/micasino/site/blob/master/app/EventsData/Optimove/UserSessionLimitChangeEventData.php)
 ***
 Clase que extiende de la original [UserSessionLimitChangeEventData](#usersessionlimitchangeeventdata) y se usa para sobrescribir la data de este evento y sumarle la configuración del proveedor en el [OptimoveSubscriber](#optimovesubscriber).
@@ -125,6 +137,7 @@ Clase que extiende de la original [UserSessionLimitChangeEventData](#usersession
 * Data
     * [OptimoveData](#optimovedata) `optimoveData`
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[UserSpendingLimitsChangeEventData](https://github.com/micasino/site/blob/master/app/EventsData/Optimove/UserSpendingLimitsChangeEventData.php)
 ***
 Clase que extiende de la original [UserSpendingLimitsChangeEventData](#userspendinglimitschangeeventdata) y se usa para sobrescribir la data de este evento y sumarle la configuración del proveedor en el [OptimoveSubscriber](#optimovesubscriber).
@@ -134,6 +147,7 @@ Clase que extiende de la original [UserSpendingLimitsChangeEventData](#userspend
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PaymentMethods
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[PaymentMethodsEventData](https://github.com/micasino/site/blob/master/app/EventsData/PaymentMethods/PaymentMethodsEventData.php)
 ***
 Clase con la data necesaria para los eventos de `PaymentMethods` que extienden de la clase base [PaymentMethodsEvent](https://github.com/micasino/site/blob/master/app/Events/PaymentMethods/PaymentMethodsEvent.php).
@@ -150,6 +164,7 @@ Clase con la data necesaria para los eventos de `PaymentMethods` que extienden d
     * **_?object_** `walletResponse`
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Racebook
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[RacebookEventData](https://github.com/micasino/site/blob/master/app/EventsData/Racebook/RacebookEventData.php)
 ***
 Clase con la data necesaria para los eventos de `Racebook` que extienden de la clase base [RacebookEvent](https://github.com/micasino/site/blob/master/app/Events/Racebook/RacebookEvent.php).
@@ -167,6 +182,7 @@ Clase con la data necesaria para los eventos de `Racebook` que extienden de la c
     * **_?object_** `walletResponse`
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Sportsbook
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[SportsbookEventData](https://github.com/micasino/site/blob/master/app/EventsData/Sportsbook/SportsbookEventData.php)
 ***
 Clase con la data necesaria para los eventos de `Sportsbook` que extienden de la clase base [SportsbookEvent](https://github.com/micasino/site/blob/master/app/Events/Sportsbook/SportsbookEvent.php).
@@ -186,6 +202,7 @@ Clase con la data necesaria para los eventos de `Sportsbook` que extienden de la
     * **_?object_** `walletResponse`
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;User
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[UserAutoLockEventData](https://github.com/micasino/site/blob/master/app/EventsData/User/UserAutoLockEventData.php)
 ***
 Clase con la data necesaria para el evento [UserAutoLockEvent](#userautolockevent).
@@ -194,6 +211,7 @@ Clase con la data necesaria para el evento [UserAutoLockEvent](#userautolockeven
     * [UserEventData](#usereventdata) `userData`
     * **_int_** `months`
     * **_string_** `reason`
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[UserFirstDepositEventData](https://github.com/micasino/site/blob/master/app/EventsData/User/UserFirstDepositEventData.php)
 ***
 Clase con la data necesaria para el evento [UserFirstDepositEvent](#userfirstdepositevent).
@@ -201,6 +219,7 @@ Clase con la data necesaria para el evento [UserFirstDepositEvent](#userfirstdep
 * Data
     * [UserEventData](#usereventdata) `userData`
     * [Transaction](https://github.com/micasino/site/blob/master/app/Core/Entities/Transaction.php) `transaction`
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[UserLoginEventData](https://github.com/micasino/site/blob/master/app/EventsData/User/UserLoginEventData.php)
 ***
 Clase con la data necesaria para el evento [UserLoginEvent](#userloginevent).
@@ -208,6 +227,7 @@ Clase con la data necesaria para el evento [UserLoginEvent](#userloginevent).
 * Data
     * [UserEventData](#usereventdata) `userData`
     * **_int_** `timestamp`
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[UserPasswordChangeEventData](https://github.com/micasino/site/blob/master/app/EventsData/User/UserPasswordChangeEventData.php)
 ***
 Clase con la data necesaria para el evento [UserPasswordChangeEvent](#userpasswordchangeevent).
@@ -215,6 +235,7 @@ Clase con la data necesaria para el evento [UserPasswordChangeEvent](#userpasswo
 * Data
     * [UserEventData](#usereventdata) `userData`
     * **_int_** `timestamp`
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[UserRegistrationEventData](https://github.com/micasino/site/blob/master/app/EventsData/User/UserRegistrationEventData.php)
 ***
 Clase con la data necesaria para el evento [UserRegistrationEvent](#userregistrationevent).
@@ -222,6 +243,7 @@ Clase con la data necesaria para el evento [UserRegistrationEvent](#userregistra
 * Data
     * [UserEventData](#usereventdata) `userData`
     * **_int_** `timestamp`
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[UserSessionAlertChangeEventData](https://github.com/micasino/site/blob/master/app/EventsData/User/UserSessionAlertChangeEventData.php)
 ***
 Clase con la data necesaria para el evento [UserSessionAlertChangeEvent](#usersessionalertchangeevent).
@@ -230,6 +252,7 @@ Clase con la data necesaria para el evento [UserSessionAlertChangeEvent](#userse
     * [UserEventData](#usereventdata) `userData`
     * **_?int_** `minutes`
     * **_int_** `timestamp`
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[UserSessionLimitChangeEventData](https://github.com/micasino/site/blob/master/app/EventsData/User/UserSessionLimitChangeEventData.php)
 ***
 Clase con la data necesaria para los eventos:
@@ -242,6 +265,7 @@ Clase con la data necesaria para los eventos:
     * **_?int_** `minutes`
     * **_string_** `reason`
     * **_int_** `timestamp`
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[UserSpendingLimitsChangeEventData](https://github.com/micasino/site/blob/master/app/EventsData/User/UserSpendingLimitsChangeEventData.php)
 ***
 Clase con la data necesaria para los eventos:
@@ -258,6 +282,7 @@ Clase con la data necesaria para los eventos:
     * **_string_** `betLimitPeriod`
     * **_string_** `reason`
     * **_int_** `timestamp`
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[UserUpdateEventData](https://github.com/micasino/site/blob/master/app/EventsData/User/UserUpdateEventData.php)
 ***
 Clase con la data necesaria para el evento [UserUpdateEvent](#userupdateevent).
@@ -265,10 +290,12 @@ Clase con la data necesaria para el evento [UserUpdateEvent](#userupdateevent).
 * Data
     * [UserEventData](#usereventdata) `userData`
     * **_bool_** `receiveNotifications`
+***
 ### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Eventos
 ***
 Bajo el path `app\Events` esta ubicadas las clases que definen los eventos.
 
+***
 #### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Elementos Base
 ***
 
@@ -284,22 +311,26 @@ Clase base abstracta desde la cual hacer extender las demás clases de eventos c
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[UserQueuedEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserQueuedEvent.php)
 Clase base abstracta que extiende de [BaseQueuedEvent](#basequeuedevent) y que esta destinada a ser extendida por las clases para eventos que cuenten con relación con la entidad de `Usuario` con un atributo común para compartir.
 
+***
 ### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Eventos actuales.
 ***
 
 > :bulb: Todas estas clases extienden de [UserQueuedEvent](#userqueuedevent) que a su vez extiende de [BaseQueuedEvent](#basequeuedevent) y por ende cuentan con los atributos y métodos definidos en estas clases base.
 
+***
 #### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Recursos
 ***
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Documentación preliminar.
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Confluence.
 ***
 
 * [Eventos Nuevos.](https://mica-group-procesos.atlassian.net/wiki/x/BQByC)
 * [Eventos Antiguos.](https://mica-group-procesos.atlassian.net/wiki/x/AoBGC)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Google Drive.
 ***
 
@@ -307,15 +338,18 @@ Clase base abstracta que extiende de [BaseQueuedEvent](#basequeuedevent) y que e
 * [Eventos Antiguos.](https://drive.google.com/file/d/19nzacz_085D-hc6JNHaZSvCN5WNd-NTz/view?usp=drive_link)
 
 
+***
 #### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;User
 ***
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[UserAutoLockEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserAutoLockEvent.php)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [UserAutoLockEventData](#userautolockeventdata)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 Acción de auto bloquear la cuenta por un tiempo. Desde el panel de usuario, sección Juego Responsable.
@@ -326,10 +360,12 @@ Acción de auto bloquear la cuenta por un tiempo. Desde el panel de usuario, sec
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[UserFirstDepositEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserFirstDepositEvent.php)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [UserFirstDepositEventData](#userfirstdepositeventdata)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 Acción de un nuevo usuario realizando su primer depósito exitoso en la plataforma.
@@ -340,10 +376,12 @@ Acción de un nuevo usuario realizando su primer depósito exitoso en la platafo
 ![UserFirstDepositEvent4.jpg](https://drive.google.com/uc?export=view&id=1MoEULJsvVgZJD1pWM33PWz1GPyo3oN3i)
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[UserLoginEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserLoginEvent.php)
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [UserLoginEventData](#userlogineventdata)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 Acción de un usuario iniciando sesión en su cuenta.
@@ -351,10 +389,12 @@ Acción de un usuario iniciando sesión en su cuenta.
 ![UserLoginEvent.jpg](https://drive.google.com/uc?export=view&id=1d1yMf-P9pe6QilyFOd6W_Gde01ZqAGSc)
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[UserPasswordChangeEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserPasswordChangeEvent.php)
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [UserPasswordChangeEventData](#userpasswordchangeeventdata)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 Acción de realizar cambio de contraseña, desde el panel de usuario sección Seguridad.
@@ -363,10 +403,12 @@ Acción de realizar cambio de contraseña, desde el panel de usuario sección Se
 ![UserPasswordChangeEvent2.jpg](https://drive.google.com/uc?export=view&id=1L05KtRG_sxqiPkuDJXNN5xZbI1SMFdn-)
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[UserRegistrationEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserRegistrationEvent.php)
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [UserRegistrationEventData](#userregistrationeventdata)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 Acción de realizar el registro exitoso.
@@ -376,10 +418,12 @@ Acción de realizar el registro exitoso.
 ![UserRegistrationEvent3.jpg](https://drive.google.com/uc?export=view&id=1_dLXjBMfof2WZaadh4BCzJfABVcyjHyc)
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[UserSessionAlertChangeEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserSessionAlertChangeEvent.php)
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [UserSessionAlertChangeEventData](#usersessionalertchangeeventdata)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 Acción de habilitar o deshabilitar Alertas de sesión. Desde el panel de usuario, sección Juego Responsable.
@@ -388,10 +432,12 @@ Acción de habilitar o deshabilitar Alertas de sesión. Desde el panel de usuari
 ![UserSessionAlertChangeEvent2.jpg](https://drive.google.com/uc?export=view&id=1z2hWQL31KfNY3WwDaLI2zLUTr2-5AdCh)
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[UserSessionLimitChangeEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserSessionLimitChangeEvent.php)
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [UserSessionLimitChangeEventData](#usersessionlimitchangeeventdata)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 Acción de activar límite de sesión y/o hacerlo mas restrictivo disminuyendo su valor, Desde el panel de usuario, sección Juego Responsable.
@@ -402,10 +448,12 @@ Acción de activar límite de sesión y/o hacerlo mas restrictivo disminuyendo s
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[UserSessionLimitChangeDelayedEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserSessionLimitChangeDelayedEvent.php)
 Extiende de [UserSessionLimitChangeEvent](#usersessionlimitchangeevent).
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [UserSessionLimitChangeEventData](#usersessionlimitchangeeventdata)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 Acción de aumentar el tiempo de límite de sesión y hacerlo menos restrictivo, Desde el panel de usuario, sección Juego Responsable. Se aplica con una espera o delay de 24 horas.
@@ -413,10 +461,12 @@ Acción de aumentar el tiempo de límite de sesión y hacerlo menos restrictivo,
 ![UserSessionLimitChangeDelayedEvent.jpg](https://drive.google.com/uc?export=view&id=1yT_3E-8v1BYe9tgQb8-H2UxkAEOZL6lE)
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[UserSpendingLimitsChangeEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserSpendingLimitsChangeEvent.php)
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [UserSpendingLimitsChangeEventData](#userspendinglimitschangeeventdata)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 Acción de aplicar un límite de gasto y/o hacerlo mas restrictivo disminuyendo su valor, desde el panel de usuario sección juego responsable.
@@ -426,10 +476,12 @@ Acción de aplicar un límite de gasto y/o hacerlo mas restrictivo disminuyendo 
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[UserSpendingLimitsChangeDelayedEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserSpendingLimitsChangeDelayedEvent.php)
 Extiende de [UserSpendingLimitsChangeEvent](#userspendinglimitschangeevent).
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [UserSpendingLimitsChangeEventData](#userspendinglimitschangeeventdata)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 Acción de aumentar el límite de gasto y hacerlo menos restrictivo, desde el panel de usuario sección juego responsable. Se aplica con una espera o delay de 24 horas.
@@ -437,24 +489,29 @@ Acción de aumentar el límite de gasto y hacerlo menos restrictivo, desde el pa
 ![UserSpendingLimitsChangeDelayedEvent.jpg](https://drive.google.com/uc?export=view&id=1laU56samyi4ia0Of6T8JFEnkegWVn8eG)
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[UserUpdateEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserUpdateEvent.php)
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [UserUpdateEventData](#userupdateeventdata)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 Acción de actualizar el perfil, desde el panel de usuario, sección Perfil.
 
 ![UserUpdateEvent.jpg](https://drive.google.com/uc?export=view&id=1Ta619QPuPitUPKPy3uwr2-00bx8WYChf)
 
+***
 #### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Casino
 ***
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[CasinoBetEvent](https://github.com/micasino/site/blob/master/app/Events/Casino/CasinoBetEvent.php)
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [CasinoEventData](#casinoeventdata)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 Acción de realizar una apuesta en casino slots. Esto implica seleccionar un juego, elegir un monto de apuesta y confirmar la apuesta.
@@ -463,19 +520,23 @@ Acción de realizar una apuesta en casino slots. Esto implica seleccionar un jue
 ![CasinoBetEvent2.jpg](https://drive.google.com/uc?export=view&id=1y-OOHyntZHhHuEx1pnng1wgORnSzKC9w)
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[CasinoRefundEvent](https://github.com/micasino/site/blob/master/app/Events/Casino/CasinoRefundEvent.php)
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [CasinoEventData](#casinoeventdata)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 Acción o escenario donde una apuesta de casino es reembolsada al usuario.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[CasinoWinEvent](https://github.com/micasino/site/blob/master/app/Events/Casino/CasinoWinEvent.php)
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [CasinoEventData](#casinoeventdata)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 Acción de obtener ganancia en un juego de casino slot.
@@ -483,52 +544,64 @@ Acción de obtener ganancia en un juego de casino slot.
 ![CasinoWinEvent.jpg](https://drive.google.com/uc?export=view&id=1RweOjN29-WYYqqmEORQG3elMNsL3gt0p)
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[CasinoWinRollbackEvent](https://github.com/micasino/site/blob/master/app/Events/Casino/CasinoWinRollbackEvent.php)
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [CasinoEventData](#casinoeventdata)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 Acción escenario donde una ganancia previamente otorgada en un juego de casino es revertida.
 
+***
 #### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LiveCasino
 ***
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[LiveCasinoBetEvent](https://github.com/micasino/site/blob/master/app/Events/LiveCasino/LiveCasinoBetEvent.php)
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [LiveCasinoEventData](#livecasinoeventdata)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 Acción de realizar una apuesta en casino en vivo.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[LiveCasinoRefundEvent](https://github.com/micasino/site/blob/master/app/Events/LiveCasino/LiveCasinoRefundEvent.php)
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [LiveCasinoEventData](#livecasinoeventdata)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 Acción o escenario donde una apuesta de casino en vivo es reembolsada al usuario.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[LiveCasinoWinEvent](https://github.com/micasino/site/blob/master/app/Events/LiveCasino/LiveCasinoWinEvent.php)
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [LiveCasinoEventData](#livecasinoeventdata)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 Acción de obtener ganancia en un juego de casino en vivo.
 
+***
 #### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PaymentMethods
 ***
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[DepositEvent](https://github.com/micasino/site/blob/master/app/Events/PaymentMethods/DepositEvent.php)
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [PaymentMethodsEventData](#paymentmethodseventdata)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 Acción de realizar un depósito y que sea exitoso.
@@ -537,10 +610,12 @@ Acción de realizar un depósito y que sea exitoso.
 ![DepositEvent2.jpg](https://drive.google.com/uc?export=view&id=1baa1NnVqsqvvBYOZ6t-bGZtaBUnPRwYX)
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[WithdrawalEvent](https://github.com/micasino/site/blob/master/app/Events/PaymentMethods/WithdrawalEvent.php)
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [PaymentMethodsEventData](#paymentmethodseventdata)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 Acción de solicitar un retiro.
@@ -548,44 +623,54 @@ Acción de solicitar un retiro.
 ![WithdrawalEvent.jpg](https://drive.google.com/uc?export=view&id=1YrgdlxQLAZKcXwukl6nYAJjEo2N8AJKg)
 ![WithdrawalEvent2.jpg](https://drive.google.com/uc?export=view&id=1tbtktRXhnu_ZuYiYbP3KeJ9pzeKeN7ji)
 
+***
 #### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Racebook
 ***
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[RacebookBetEvent](https://github.com/micasino/site/blob/master/app/Events/Racebook/RacebookBetEvent.php)
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [RacebookEventData](#racebookeventdata)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 Acción de realizar una apuesta en hipismo.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[RacebookRefundEvent](https://github.com/micasino/site/blob/master/app/Events/Racebook/RacebookRefundEvent.php)
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [RacebookEventData](#racebookeventdata)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 Acción o escenario donde una apuesta en hipismo es reembolsada al usuario.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[RacebookWinEvent](https://github.com/micasino/site/blob/master/app/Events/Racebook/RacebookWinEvent.php)
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [RacebookEventData](#racebookeventdata)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 Acción de obtener ganancia en una apuesta de hipismo.
 
+***
 #### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Sportsbook
 ***
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[SportsbookBetEvent](https://github.com/micasino/site/blob/master/app/Events/Sportsbook/SportsbookBetEvent.php)
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [SportsbookEventData](#sportsbookeventdata)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 Acción de realizar una apuesta deportiva.
@@ -593,10 +678,12 @@ Acción de realizar una apuesta deportiva.
 ![SportsbookBetEvent.jpg](https://drive.google.com/uc?export=view&id=1-ZtQKsn_XUk--c3731r_w-ZsXTCLOxL2)
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[SportsbookCashoutEvent](https://github.com/micasino/site/blob/master/app/Events/Sportsbook/SportsbookCashoutEvent.php)
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [SportsbookEventData](#sportsbookeventdata)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 Acción de realizar una apuesta y luego hacer cashout.
@@ -606,10 +693,12 @@ Acción de realizar una apuesta y luego hacer cashout.
 ![SportsbookCashoutEvent3.jpg](https://drive.google.com/uc?export=view&id=1PdXzDfs9sBeN7Pf1zBK9MgUBXz1hqYXO)
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[SportsbookLossEvent](https://github.com/micasino/site/blob/master/app/Events/Sportsbook/SportsbookLossEvent.php)
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [SportsbookEventData](#sportsbookeventdata)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 Acción de realizar apuesta deportiva y perder.
@@ -618,39 +707,47 @@ Acción de realizar apuesta deportiva y perder.
 ![SportsbookLossEvent2.jpg](https://drive.google.com/uc?export=view&id=13XlRIog8bYFvwfMM2XeMGsDt_edfZ8HW)
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[SportsbookRefundEvent](https://github.com/micasino/site/blob/master/app/Events/Sportsbook/SportsbookRefundEvent.php)
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [SportsbookEventData](#sportsbookeventdata)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 Acción o escenario donde una apuesta deportiva es reembolsada al usuario.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[SportsbookWinEvent](https://github.com/micasino/site/blob/master/app/Events/Sportsbook/SportsbookWinEvent.php)
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [SportsbookEventData](#sportsbookeventdata)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 Acción de realizar una apuesta deportiva y ganar.
 
 ![SportsbookWinEvent.jpg](https://drive.google.com/uc?export=view&id=1juvVXX5sioFBJlbL6g0-S91k4gCWYsDu)
 
+***
 ### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Service Provider
 ***
 En el [EventServiceProvider](https://github.com/micasino/site/blob/master/app/Providers/EventServiceProvider.php) se definen los suscriptores que se utilizan y están activos en el flujo de envió de eventos en el atributo `subscribe`.
 
+***
 ### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Subscribers
 ***
 Se usan los suscriptores de eventos para poder aprovechar la naturaleza de esto y bajo una misma clase encapsular el trabajo hacia varios eventos que puedan llegara a tener sentido que convivan juntos. Estos están bajo el path `app\Listeners` y el sufijo `Subscriber`.
 
+***
 #### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Clases
 ***
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[CaptainUpSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/CaptainUpSubscriber.php)
 Clase que suscribe y envia los eventos a CaptainUp.
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Eventos
 ***
 * [CasinoBetEvent](#casinobetevent)
@@ -684,6 +781,7 @@ Clase que suscribe y envia los eventos a CaptainUp.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[FrontEventSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/FrontEventSubscriber.php)
 Clase que suscribe y guarda en BD los eventos para que luego se propaguen hacia el Frontend.
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Eventos
 ***
 * [CasinoBetEvent](#casinobetevent)
@@ -702,6 +800,7 @@ Clase que subcribe el evento [UserRegistrationEvent](#userregistrationevent) y s
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[OptimoveSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/OptimoveSubscriber.php)
 Clase que suscribe y envia los eventos a Optimove.
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Eventos
 ***
 * [CasinoBetEvent](#casinobetevent)
@@ -735,6 +834,7 @@ Clase que suscribe y envia los eventos a Optimove.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[UserLimitsSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/UserLimitsSubscriber.php)
 Clase que suscribe y gestiona los eventos relacionados con los límites de usuario para aplicar las restricciones correspondientes en la plataforma inmediatamente.
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Eventos
 ***
 * [UserSessionAlertChangeEvent](#usersessionalertchangeevent)
@@ -744,38 +844,45 @@ Clase que suscribe y gestiona los eventos relacionados con los límites de usuar
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[UserLimitsDelayedSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/UserLimitsDelayedSubscriber.php)
 Clase que suscribe y gestiona los eventos relacionados con los límites de usuario para aplicar las restricciones correspondientes en la plataforma con un retraso de 24 horas.
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Eventos
 ***
 * [UserSessionLimitChangeDelayedEvent](#usersessionlimitchangedelayedevent)
 * [UserSpendingLimitsChangeDelayedEvent](#userspendinglimitschangedelayedevent)
 
+***
 ### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Enum
 ***
 En el path `app\Services\Shared\SendEvents` se encuentra la clase [Events.php](https://github.com/micasino/site/blob/master/app/Services/Shared/SendEvents/Events.php) que sirve como enum para:
 * Aloja todos los nombres de los eventos, usados por ejemplo en los métodos `broadcastAs` de las clases de los eventos.
 * Mapea estos nombres de eventos con su clase de evento correspondiente para poder ser registradas en los subcribers.
 
-## &nbsp;&nbsp;&nbsp;&nbsp;Eventos de Frontend.
 ***
+## &nbsp;&nbsp;&nbsp;&nbsp;Eventos de Frontend.
 Son lo eventos gestionados en el Frontend con la arquitectura basada en un Bus de eventos para su propagación y gestión.
 
 Las partes mas relevantes son:
 
+***
 ### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Bus de eventos.
 ***
 La clase [EventBus](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/EventBus.js) implementa un sistema de gestión de eventos personalizado para el Frontend, permitiendo la suscripción, emisión y eliminación de listeners para eventos específicos.
 
+***
 ### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Recursos.
 ***
 
+***
 #### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Diagrama de secuencia.
 ***
 ![Diagrama_Bus_De_Eventos.jpg](https://drive.google.com/uc?export=view&id=1G8QZ1GiUPf4P4Dsh07uWauyhxMFpP35o)
 
+***
 #### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Video demo.
 ***
 [Demo.](https://drive.google.com/file/d/17kSz_gLqk1wU8mgTyCLKkwn_avOQB40k/view?usp=drive_link)
 
+***
 #### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Emitir eventos.
 ***
 Se cuenta con el método `emit` para emitir un evento a todos los listeners registrados para ese evento específico.
@@ -789,6 +896,7 @@ Se cuenta con el método `emit` para emitir un evento a todos los listeners regi
 EventBus.emit(new FrontEvents.LandingPage(new FrontEventsDTOS.Pages()));
 ```
 
+***
 #### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Suscribirse a eventos.
 ***
 Se cuenta con el método `on` para registra un listener para un evento específico.
@@ -809,6 +917,7 @@ const unsubscribe = EventBus.on('LandingPage', (evento, id) => {
 unsubscribe();
 ```
 
+***
 #### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;De suscribirse de eventos.
 ***
 Se cuenta con el método `off` para de suscribir un listener de un evento específico.
@@ -821,10 +930,12 @@ Se cuenta con el método `off` para de suscribir un listener de un evento espec�
 EventBus.off(id);
 ```
 
+***
 ### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Inicialización y Empaquetado del Sistema de Eventos Frontend.
 ***
 El archivo [event-bus.js](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/event-bus.js) configura el sistema de eventos del Frontend, cargando dinámicamente módulos de eventos, DTOs y suscriptores, y exponiendo el bus de eventos globalmente. Además, su integración y empaquetado están gestionados por Webpack y Laravel Mix, como se define en [commons.mix.js](https://github.com/micasino/site/blob/master/webpack/commons.mix.js).
 
+***
 #### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FrontEvents
 ***
 Objeto global con todos los eventos cargados dinámicamente.
@@ -839,12 +950,14 @@ new FrontEvents.LandingPage(new FrontEventsDTOS.Pages());
 ```
 Creara una instancia del evento [LandingPage](#landingpage).
 
+***
 #### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FrontEventsEnabled
 ***
 Array global con los nombres de los eventos habilitados.
 
 Cada `eventName` de cada clase de [FrontEvents](#frontevents) se sumara en el arreglo `window.FrontEventsEnabled` quedando disponibles a nivel global del navegador para validar por el nombre si determinado evento esta disponible.
 
+***
 #### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FrontEventsDTOS
 ***
 Objeto global con los DTOs de eventos cargados dinámicamente.
@@ -859,6 +972,7 @@ new FrontEventsDTOS.Pages();
 ```
 Creara una instancia del [PagesDTO](#pagesdto).
 
+***
 #### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FrontEventsSubscribers
 ***
 Objeto global con los suscriptores de eventos cargados dinámicamente.
@@ -873,14 +987,17 @@ new FrontEventsSubscribers.GeniusSportsMedia();
 ```
 Creara una instancia del subscriber [GeniusSportsMedia](#geniussportsmedia).
 
+***
 #### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EventBus
 ***
 Referencia global al [bus de eventos](#eventbus) bajo `window.EventBus`, permitiendo la suscripción y emisión de eventos desde cualquier parte de la aplicación.
 
+***
 ### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DTOS para eventos.
 ***
 Bajo el path `resources\assets\commons\js\event-bus\dtos` están ubicadas las clases que definen la data necesaria para despachar los eventos.
 
+***
 #### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Elementos Base
 ***
 Bajo el path `resources\assets\commons\js\event-bus\dtos\classes` se encuentran las clases base para ser extendidas y reutilizar funcionalidades.
@@ -911,6 +1028,7 @@ Clase atributos para representar monto y moneda.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Provider](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/dtos/classes/Provider.js)
 Clase con atributos para representar un proveedor.
 
+***
 #### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Clases
 ***
 
@@ -1063,10 +1181,12 @@ Clase con la data necesaria para el evento [UserFirstDeposit](https://github.com
     * **_int_** `providerId`
 * dtoName
     * `UserFirstDeposit`
+***
 ### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Eventos.
 ***
 Bajo el path `resources\assets\commons\js\event-bus\events` están ubicadas las clases que definen los eventos.
 
+***
 #### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Elementos Base
 ***
 Bajo el path `resources\assets\commons\js\event-bus\events\classes` se encuentran las clases base para ser extendidas y reutilizar funcionalidades.
@@ -1076,6 +1196,7 @@ Clase base que no se puede instanciar directamente y esta pensada para hacer ext
 
 * Recibe en su constructor el DTO y una clase para validar si efectivamente el DTO es una instancia de dicha clase.
 
+***
 #### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Clases
 ***
 
@@ -1085,28 +1206,34 @@ Clase base que no se puede instanciar directamente y esta pensada para hacer ext
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[AutoLock](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/AutoLock.js)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [AutoLockDTO](#autolockdto)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;eventName
 ***
 `AutoLock`
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 > :warning: Este evento se emite cuando la [propagación de eventos de Backend](#propagación-de-eventos-del-backend-al-frontend) es activada. En tal caso, el evento que se propaga desde el Backend es [UserAutoLockEvent](#userautolockevent).
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[AutoLockFront](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/AutoLockFront.js)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [AutoLockFrontDTO](#autolockfrontdto)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;eventName
 ***
 `AutoLockFront`
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 Usa el mismo flujo que el definido en el evento de Backend [UserAutoLockEvent](#userautolockevent) con el único cambio que este se emite cuando se recibe respuesta correcta desde el Backend al envio del formulario.
@@ -1115,28 +1242,34 @@ Usa el mismo flujo que el definido en el evento de Backend [UserAutoLockEvent](#
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[CasinoBet](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/CasinoBet.js)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [CasinoDTO](#casinodto)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;eventName
 ***
 `CasinoBet`
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 > :warning: Este evento se emite cuando la [propagación de eventos de Backend](#propagación-de-eventos-del-backend-al-frontend) es activada. En tal caso, el evento que se propaga desde el Backend es [CasinoBetEvent](#casinobetevent).
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[DepositFront](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/DepositFront.js)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [DepositFrontDTO](#depositfrontdto)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;eventName
 ***
 `DepositFront`
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 Usa el mismo flujo que el definido en el evento de Backend [DepositEvent](#depositevent) con los siguientes cambios:
@@ -1148,56 +1281,68 @@ Usa el mismo flujo que el definido en el evento de Backend [DepositEvent](#depos
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Home](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/Home.js)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [PagesDTO](#pagesdto)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;eventName
 ***
 `Home`
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 Se emite cuando se accede a la pagina de inicio del sitio que su `pathname` es `/`.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[LandingPage](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/LandingPage.js)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [PagesDTO](#pagesdto)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;eventName
 ***
 `LandingPage`
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 Se emite cuando se accede a cualquier pagina del sitio que no sea el inicio, ósea que su `pathname` no sea `/`.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[LiveCasinoBet](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/LiveCasinoBet.js)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [LiveCasinoDTO](#livecasinodto)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;eventName
 ***
 `LiveCasinoBet`
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 > :warning: Este evento se emite cuando la [propagación de eventos de Backend](#propagación-de-eventos-del-backend-al-frontend) es activada. En tal caso, el evento que se propaga desde el Backend es [LiveCasinoBetEvent](#livecasinobetevent).
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[LoginFrontSuccess](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/LoginFrontSuccess.js)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [AuthenticationSuccessDTO](#authenticationsuccessdto)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;eventName
 ***
 `LoginFrontSuccess`
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 Usa el mismo flujo que el definido en el evento de Backend [UserLoginEvent](#userloginevent) con el único cambio que este se emite cuando se recibe respuesta correcta desde el Backend al envio del formulario.
@@ -1206,70 +1351,85 @@ Usa el mismo flujo que el definido en el evento de Backend [UserLoginEvent](#use
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[LoginSuccess](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/LoginSuccess.js)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [LoginSuccessDTO](#loginsuccessdto)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;eventName
 ***
 `LoginSuccess`
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 > :warning: Este evento se emite cuando la [propagación de eventos de Backend](#propagación-de-eventos-del-backend-al-frontend) es activada. En tal caso, el evento que se propaga desde el Backend es [UserLoginEvent](#userloginevent).
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[OptOutCookies](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/OptOutCookies.js)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [PagesDTO](#pagesdto)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;eventName
 ***
 `OptOutCookies`
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 Se emite cuando se accede a la pagina de inicio del sitio que su `pathname` es `/` y que se ha enviado el parámetro `opt_out_cookies` con el valor `true`.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[PaymentMethodsDeposit](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/PaymentMethodsDeposit.js)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [PaymentMethodsDTO](#paymentmethodsdto)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;eventName
 ***
 `PaymentMethodsDeposit`
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 > :warning: Este evento se emite cuando la [propagación de eventos de Backend](#propagación-de-eventos-del-backend-al-frontend) es activada. En tal caso, el evento que se propaga desde el Backend es [DepositEvent](#depositevent).
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[RacebookBet](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/RacebookBet.js)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [RacebookDTO](#racebookdto)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;eventName
 ***
 `RacebookBet`
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 > :warning: Este evento se emite cuando la [propagación de eventos de Backend](#propagación-de-eventos-del-backend-al-frontend) es activada. En tal caso, el evento que se propaga desde el Backend es [RacebookBetEvent](#racebookbetevent).
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[RegisterFrontSuccess](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/RegisterFrontSuccess.js)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [AuthenticationSuccessDTO](#authenticationsuccessdto)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;eventName
 ***
 `RegisterFrontSuccess`
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 Usa el mismo flujo que el definido en el evento de Backend [UserRegistrationEvent](#userregistrationevent) con el único cambio que este se emite cuando se recibe respuesta correcta desde el Backend al envio del formulario.
@@ -1278,64 +1438,78 @@ Usa el mismo flujo que el definido en el evento de Backend [UserRegistrationEven
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[RegisterStart](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/RegisterStart.js)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [RegisterStartDTO](#registerstartdto)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;eventName
 ***
 `RegisterStart`
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 Este evento se emite cuando el usuario abre el formulario de registro en el sitio.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[RegisterSuccess](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/RegisterSuccess.js)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [RegisterSuccessDTO](#registersuccessdto)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;eventName
 ***
 `RegisterSuccess`
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 > :warning: Este evento se emite cuando la [propagación de eventos de Backend](#propagación-de-eventos-del-backend-al-frontend) es activada. En tal caso, el evento que se propaga desde el Backend es [UserRegistrationEvent](#userregistrationevent).
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[SportsbookBet](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/SportsbookBet.js)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [SportsbookDTO](#sportsbookdto)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;eventName
 ***
 `SportsbookBet`
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 > :warning: Este evento se emite cuando la [propagación de eventos de Backend](#propagación-de-eventos-del-backend-al-frontend) es activada. En tal caso, el evento que se propaga desde el Backend es [SportsbookBetEvent](#sportsbookbetevent).
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[UserFirstDeposit](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/events/UserFirstDeposit.js)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data
 ***
 [UserFirstDepositDTO](#userfirstdepositdto)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;eventName
 ***
 `UserFirstDeposit`
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flujo
 ***
 > :warning: Este evento se emite cuando la [propagación de eventos de Backend](#propagación-de-eventos-del-backend-al-frontend) es activada. En tal caso, el evento que se propaga desde el Backend es [UserFirstDepositEvent](#userfirstdepositevent).
 
+***
 ### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Subscribers.
 ***
 Bajo el path `resources\assets\commons\js\event-bus\subscribers` están ubicadas las clases que definen los subcribers para oír eventos definidos por cada uno y realizar acciones basadas en dichos eventos.
 
+***
 #### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Elementos Base
 ***
 Bajo el path `resources\assets\commons\js\event-bus\subscribers\classes` se encuentran las clases base para ser extendidas y reutilizar funcionalidades.
@@ -1353,6 +1527,7 @@ Clase DTO que define el mapeo entre un evento y su callback.
     * Nombre del evento: Valida que ese nombre de evento este definido en [FrontEventsEnabled](#fronteventsenabled).
     * Callback: valida que sea una función.
 
+***
 #### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Subscribers actuales.
 ***
 
@@ -1367,11 +1542,13 @@ Clase DTO que define el mapeo entre un evento y su callback.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[GeniusSportsMedia](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/subscribers/GeniusSportsMedia.js)
 Clase que suscribe y toma los eventos para incrustar los tag con los scripts de Genius Sports Media necesarios por cada evento.
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Recursos.
 ***
 
 [Video demo.](https://drive.google.com/file/d/1Hqi7HZHn_XjCU84jFq4jI8D4K_dS_cW_/view?usp=drive_link)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Eventos
 ***
 * [Home](#home)
@@ -1392,10 +1569,12 @@ Clase que suscribe y toma los eventos para incrustar los tag con los scripts de 
 * [AutoLockFront](#autolockfront)
 * [OptOutCookies](#optoutcookies)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;subscriberName
 ***
 `GeniusSportsMedia`
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[EventMap](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/subscribers/GeniusSport/EventMap.js)
 ***
 Arreglo de objetos que definen el mapeo entre los eventos del Frontend que se quieren oír, sus correspondientes Endpoints de Genius Sports Media y parámetros.
@@ -1403,6 +1582,7 @@ Arreglo de objetos que definen el mapeo entre los eventos del Frontend que se qu
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[GoogleAnalyticsEventSubscriber](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/subscribers/GoogleAnalyticsEventSubscriber.js)
 Clase que suscribe y envia los eventos a Google Analytics.
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Eventos
 ***
 * [Home](#home)
@@ -1423,23 +1603,28 @@ Clase que suscribe y envia los eventos a Google Analytics.
 * [AutoLockFront](#autolockfront)
 * [OptOutCookies](#optoutcookies)
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;subscriberName
 ***
 `GoogleAnalyticsEventSubscriber`
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[EventMap](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/subscribers/GoogleAnalytics/EventMap.js)
 ***
 Arreglo de objetos que definen los eventos del Frontend que se quieren oír.
 
+***
 ### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gestión de Eventos diferida.
 ***
 Se cuenta con una clase para almacenar y emitir eventos del Frontend que persiste temporalmente, utilizando `sessionStorage` como mecanismo de almacenamiento.
 
+***
 #### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[PendingFrontEvents](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/PendingFrontEvents.js)
 ***
 
 Permite guardar eventos pendientes en el almacenamiento de sesión y emitirlos posteriormente, asegurando que ningún evento importante se pierda, por ejemplo, durante recargas de página o cambios de contexto.
 
+***
 #### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Agregar evento pendiente.
 ***
 Se cuenta con el método `add` para registrar un evento en `sessionStorage` con un identificador único para emitirlo posteriormente.
@@ -1464,6 +1649,7 @@ PendingFrontEvents.add(
 ```
 Esto agregara el evento [LandingPage](#landingpage) junto con el [PagesDTO](#pagesdto) con un identificador único y lo almacenara en `sessionStorage`.
 
+***
 #### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Despachar eventos pendientes.
 ***
 Se cuenta con el método `emitAll` para emitir todos los eventos pendientes.
@@ -1488,40 +1674,48 @@ PendingFrontEvents.emitAll();
 ```
 Esto emitirá todos los eventos pendientes.
 
-## &nbsp;&nbsp;&nbsp;&nbsp;Propagación de eventos del Backend al Frontend.
 ***
+## &nbsp;&nbsp;&nbsp;&nbsp;Propagación de eventos del Backend al Frontend.
 Se diseño un mecanismo para propagar eventos del Backend al Frontend.
 
+***
 ### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Recursos.
 ***
 
+***
 #### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Diagrama de secuencia.
 ***
 ![Propuesta-Propagacion_Eventos_Back.jpg](https://drive.google.com/uc?export=view&id=18S6VqjQ4PfIdDwzb_d43_Vp-PmWLbjiT)
 
+***
 #### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Video Arquitectura.
 ***
 [Explicación Arquitectura.](https://drive.google.com/file/d/1WXivW3cqIpI7Q6GyZ_xHstH8J84ZEmOd/view?usp=drive_link)
 
+***
 #### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Video demo.
 ***
 [Demo Arquitectura.](https://drive.google.com/file/d/1O0zLUR1S981aUTKTQiYURLv8nzz304JT/view?usp=drive_link)
 
 Las partes mas relevantes son:
 
+***
 ### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Configuración de propagación.
 ***
 Se cuenta con una configuración bajo el flujo de configuraciones de la aplicación para activar o desactivar la propagación de eventos del Backend al Frontend, esta se usa en el flujo para validar si se deben realizar las acciones necesarias o no. La key de la configuración es `propagation_back_end_events` y la valor es `true` o `false`.
 
+***
 ### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Guardar eventos en BD.
 ***
 
+***
 #### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Subscriber.
 ***
 Tenemos el [FrontEventSubscriber](#fronteventsubscriber) que se encarga de suscribir y guardar los eventos en BD relacionando el usuario  y la data de cada evento.
 
 Este valida que la configuración de propagación de eventos del Backend al Frontend este activada para poder guardar los eventos en BD.
 
+***
 #### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Modelo [FrontEvent](https://github.com/micasino/site/blob/master/app/Services/FrontEvent/FrontEvent.php)
 ***
 En BD se guardan los eventos en el tabla `front_events` y se genero el modelo `FrontEvent` para gestionar la interacción con dicha tabla.
@@ -1531,6 +1725,7 @@ En BD se guardan los eventos en el tabla `front_events` y se genero el modelo `F
 * `event_name`: Nombre del evento emitido tomado del metodo `eventName` de cada clase de evento.
 * `data`: Datos del evento emitido tomados de la clase de eventos.
 
+***
 ### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Tomar los eventos en BD en cada carga de página.
 ***
 Tenemos un `ViewComposer` [FrontEventComposer](https://github.com/micasino/site/blob/master/app/View/Composers/FrontEventComposer.php) que se encarga:
@@ -1541,14 +1736,17 @@ Tenemos un `ViewComposer` [FrontEventComposer](https://github.com/micasino/site/
     * Los pasa a la vista bajo el key `events_front`.
 * Eliminar los eventos una vez obtenidos para evitar duplicados en futuras cargas de página.
 
+***
 ### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Enviar los eventos al Frontend.
 ***
 
+***
 #### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Blade [backend-events](https://github.com/micasino/site/blob/master/resources/views/scripts/external/backend-events.blade.php)
 ***
 Tenemos el Blade que se encarga de validar si el arreglo `$events_front` cuenta datos y en incluir el script javascript [BackendEvents](#backendevents) necesario para procesar y propagar los eventos en el Frontend.
 
 
+***
 #### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[BackendEvents](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/backend-events/BackendEvents.js)
 ***
 Esta clase se encarga de recibir el arreglo de eventos y procesarlos para propagarlos al Frontend.
@@ -1565,18 +1763,22 @@ Se cuenta con el método `bindEvents` para emitir un evento en el Bus de eventos
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[EventMap](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/backend-events/EventMap.js)
 Arreglo de objetos que definen el mapeo entre los eventos del Backend que se quieren propagar y sus correspondientes clases de eventos y DTOs del Frontend.
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;key
 ***
 Es el nombre del evento emitido en el Backend. Por ejemplo: `user_registration`.
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;event
 ***
 Es la instancia de la clase de evento que se quiere emitir, tomados del arreglo [FrontEvents](#frontevents). Por ejemplo: `FrontEvents.RegisterSuccess`.
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dto
 ***
 Es la instancia de la clase de DTO que se quiere emitir junto con el evento, tomados del arreglo [FrontEventsDTOS](#fronteventsdtos). Por ejemplo: `FrontEventsDTOS.RegisterSuccess`.
 
+***
 ###### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;args
 ***
 Es una función que recibe los datos del evento del back y devuelve un arreglo que debe coincidir con los requeridos por el [dto](#dto) y el orden que este los requiere.
