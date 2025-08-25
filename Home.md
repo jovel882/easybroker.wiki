@@ -1300,6 +1300,8 @@ Las partes mas relevantes son:
 Se cuenta con una configuración bajo el flujo de configuraciones de la aplicación para activar o desactivar la propagación de eventos del Backend al Frontend, esta se usa en el flujo para validar si se deben realizar las acciones necesarias o no. La key de la configuración es `propagation_back_end_events` y la valor es `true` o `false`.
 
 ### Guardar eventos en BD.
+
+#### Subscriber.
 Tenemos el [FrontEventSubscriber](#fronteventsubscriber) que se encarga de suscribir y guardar los eventos en BD relacionando el usuario  y la data de cada evento.
 
 Este valida que la configuración de propagación de eventos del Backend al Frontend este activada para poder guardar los eventos en BD.
