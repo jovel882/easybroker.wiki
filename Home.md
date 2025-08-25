@@ -259,6 +259,21 @@ Clase base abstracta que extiende de [BaseQueuedEvent](#basequeuedevent) y que e
 
 > :bulb: Todas estas clases extienden de [UserQueuedEvent](#userqueuedevent) que a su vez extiende de [BaseQueuedEvent](#basequeuedevent) y por ende cuentan con los atributos y métodos definidos en estas clases base.
 
+#### Recursos
+
+##### Documentación preliminar.
+
+###### Confluence.
+
+* [Eventos Nuevos.](https://mica-group-procesos.atlassian.net/wiki/x/BQByC)
+* [Eventos Antiguos.](https://mica-group-procesos.atlassian.net/wiki/x/AoBGC)
+
+###### Google Drive.
+
+* [Eventos Nuevos.](https://drive.google.com/file/d/1KWJF3J5HGI4G5dT7vfuKAqViJZJFDZsK/view?usp=drive_link)
+* [Eventos Antiguos.](https://drive.google.com/file/d/19nzacz_085D-hc6JNHaZSvCN5WNd-NTz/view?usp=drive_link)
+
+
 #### User
 
 ##### [UserAutoLockEvent](https://github.com/micasino/site/blob/master/app/Events/User/UserAutoLockEvent.php)
@@ -568,7 +583,7 @@ Clase que suscribe y envia los eventos a CaptainUp.
 * [UserUpdateEvent](#userupdateevent)
 
 ##### [FrontEventSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/FrontEventSubscriber.php)
-Clase que suscribe y guarda en BD los eventos para que luego se propaguen hacia el frontend.
+Clase que suscribe y guarda en BD los eventos para que luego se propaguen hacia el Frontend.
 
 ###### Eventos
 * [CasinoBetEvent](#casinobetevent)
@@ -581,11 +596,11 @@ Clase que suscribe y guarda en BD los eventos para que luego se propaguen hacia 
 * [UserRegistrationEvent](#userregistrationevent)
 
 ##### [MetaMapSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/MetaMapSubscriber.php)
-Clase que subcribe el evento [UserRegistrationEvent](#userregistrationevent) y solicita los datos de usuario a MetaMap atraves de webhook.
+Clase que subcribe el evento [UserRegistrationEvent](#userregistrationevent) y solicita los datos de usuario a MetaMap a través de webhook.
 
 
 ##### [OptimoveSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/OptimoveSubscriber.php)
-Clase que subcribe y envia los eventos a Optimove.
+Clase que suscribe y envia los eventos a Optimove.
 
 ###### Eventos
 * [CasinoBetEvent](#casinobetevent)
@@ -617,7 +632,7 @@ Clase que subcribe y envia los eventos a Optimove.
 * [UserUpdateEvent](#userupdateevent)
 
 ##### [UserLimitsSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/UserLimitsSubscriber.php)
-Clase que subcribe y gestiona los eventos relacionados con los límites de usuario para aplicar las restricciones correspondientes en la plataforma inmediatamente.
+Clase que suscribe y gestiona los eventos relacionados con los límites de usuario para aplicar las restricciones correspondientes en la plataforma inmediatamente.
 
 ###### Eventos
 * [UserSessionAlertChangeEvent](#usersessionalertchangeevent)
@@ -625,7 +640,7 @@ Clase que subcribe y gestiona los eventos relacionados con los límites de usuar
 * [UserSpendingLimitsChangeEvent](#userspendinglimitschangeevent)
 
 ##### [UserLimitsDelayedSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/UserLimitsDelayedSubscriber.php)
-Clase que subcribe y gestiona los eventos relacionados con los límites de usuario para aplicar las restricciones correspondientes en la plataforma con un retraso de 24 horas.
+Clase que suscribe y gestiona los eventos relacionados con los límites de usuario para aplicar las restricciones correspondientes en la plataforma con un retraso de 24 horas.
 
 ###### Eventos
 * [UserSessionLimitChangeDelayedEvent](#usersessionlimitchangedelayedevent)
@@ -655,7 +670,7 @@ La clase [EventBus](https://github.com/micasino/site/blob/master/resources/asset
 #### Emitir eventos.
 Se cuenta con el método `emit` para emitir un evento a todos los listeners registrados para ese evento específico.
 
-* Parametros:
+* Parámetros:
     * Evento: Instancia del evento que se quiere emitir. Debe ser una instancia de [BaseEvent](#baseevent) y su nombre debe estar definido en [FrontEventsEnabled](#fronteventsenabled).
 
 * Ejemplo de uso:
@@ -667,7 +682,7 @@ EventBus.emit(new FrontEvents.LandingPage(new FrontEventsDTOS.Pages()));
 #### Suscribirse a eventos.
 Se cuenta con el método `on` para registra un listener para un evento específico.
 
-* Parametros:
+* Parámetros:
     * Nombre del evento: Nombre del evento a escuchar y que se valida este definido en [FrontEventsEnabled](#fronteventsenabled).
     * Callback: Función que se ejecutará cuando se emita el evento.
 * Retorno:
@@ -686,7 +701,7 @@ unsubscribe();
 #### De suscribirse de eventos.
 Se cuenta con el método `off` para de suscribir un listener de un evento específico.
 
-* Parametros:
+* Parámetros:
     * ID: ID del listener que se quiere eliminar.
 * Ejemplo de uso:
 ```js
@@ -1174,6 +1189,10 @@ Clase DTO que define el mapeo entre un evento y su callback.
 ##### [GeniusSportsMedia](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/subscribers/GeniusSportsMedia.js)
 Clase que suscribe y toma los eventos para incrustar los tag con los scripts de Genius Sports Media necesarios por cada evento.
 
+###### Recursos.
+
+[Video demo.](https://drive.google.com/file/d/1Hqi7HZHn_XjCU84jFq4jI8D4K_dS_cW_/view?usp=drive_link)
+
 ###### Eventos
 * [Home](#home)
 * [LandingPage](#landingpage)
@@ -1281,7 +1300,7 @@ PendingFrontEvents.emitAll();
 Esto emitirá todos los eventos pendientes.
 
 ## Propagación de eventos del Backend al Frontend.
-Se diseño un mecanizmo para propagar eventos del Backend al Frontend.
+Se diseño un mecanismo para propagar eventos del Backend al Frontend.
 
 ### Recursos.
 
@@ -1289,7 +1308,7 @@ Se diseño un mecanizmo para propagar eventos del Backend al Frontend.
 ![Propuesta-Propagacion_Eventos_Back.jpg](https://drive.google.com/uc?export=view&id=18S6VqjQ4PfIdDwzb_d43_Vp-PmWLbjiT)
 
 #### Video Arquitectura.
-[Explicacion Arquitectura.](https://drive.google.com/file/d/1WXivW3cqIpI7Q6GyZ_xHstH8J84ZEmOd/view?usp=drive_link)
+[Explicación Arquitectura.](https://drive.google.com/file/d/1WXivW3cqIpI7Q6GyZ_xHstH8J84ZEmOd/view?usp=drive_link)
 
 #### Video demo.
 [Demo Arquitectura.](https://drive.google.com/file/d/1O0zLUR1S981aUTKTQiYURLv8nzz304JT/view?usp=drive_link)
@@ -1317,16 +1336,16 @@ En BD se guardan los eventos en el tabla `front_events` y se genero el modelo `F
 ### Tomar los eventos en BD en cada carga de página.
 Tenemos un `ViewComposer` [FrontEventComposer](https://github.com/micasino/site/blob/master/app/View/Composers/FrontEventComposer.php) que se encarga:
 
-* Ejecutarse solo cuando se carga la página, osea cuando se cargue el balde [template](https://github.com/micasino/site/blob/master/resources/views/template.blade.php).
+* Ejecutarse solo cuando se carga la página, ósea cuando se cargue el balde [template](https://github.com/micasino/site/blob/master/resources/views/template.blade.php).
 * Validar si el usuario está autenticado y si la configuración de propagación de eventos del Backend al Frontend está activada.
-* Obtener los eventos del usuario usando bloqueo atomico para evitar duplicados en peticiones simultaneas y luego pasar esa data a la vista.
+* Obtener los eventos del usuario usando bloqueo atómico para evitar duplicados en peticiones simultaneas y luego pasar esa data a la vista.
     * Los pasa a la vista bajo el key `events_front`.
 * Eliminar los eventos una vez obtenidos para evitar duplicados en futuras cargas de página.
 
 ### Enviar los eventos al Frontend.
 
 #### Blade [backend-events](https://github.com/micasino/site/blob/master/resources/views/scripts/external/backend-events.blade.php)
-Tenemos el blade que se encarga de validar si el arreglo `$events_front` cuenta datos y en incluir el script javascript [BackendEvents](#backendevents) necesario para procesar y propagar los eventos en el Frontend.
+Tenemos el Blade que se encarga de validar si el arreglo `$events_front` cuenta datos y en incluir el script javascript [BackendEvents](#backendevents) necesario para procesar y propagar los eventos en el Frontend.
 
 
 #### [BackendEvents](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/backend-events/BackendEvents.js)
@@ -1339,7 +1358,7 @@ Se cuenta con el método `bindEvents` para emitir un evento en el Bus de eventos
 * Valida que el evento este mapeado en el arreglo [EventMap](#eventmap).
 * Emite el evento en el [EventBus](#eventbus).
 
-> :warning: Cada iteracion de evento se encuentra encapsulada en un bloque try-catch para manejar cualquier error que pueda ocurrir durante la emisión de los eventos y evitar que el proceso se detenga.
+> :warning: Cada iteración de evento se encuentra encapsulada en un bloque try-catch para manejar cualquier error que pueda ocurrir durante la emisión de los eventos y evitar que el proceso se detenga.
 
 ##### [EventMap](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/backend-events/EventMap.js)
 Arreglo de objetos que definen el mapeo entre los eventos del Backend que se quieren propagar y sus correspondientes clases de eventos y DTOs del Frontend.
