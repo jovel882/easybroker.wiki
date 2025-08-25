@@ -296,7 +296,7 @@ Clase que suscribe y envia los eventos a CaptainUp.
 * [UserUpdateEvent](#userupdateevent)
 
 ##### [FrontEventSubscriber](https://github.com/micasino/site/blob/master/app/Listeners/FrontEventSubscriber.php)
-Clase que suscribe y propaga los eventos hacia el frontend.
+Clase que suscribe y guarda en BD los eventos para que luego se propaguen hacia el frontend.
 
 ###### Eventos
 * [CasinoBetEvent](#casinobetevent)
@@ -639,9 +639,110 @@ Acción de realizar una apuesta deportiva y ganar.
 ## Eventos de Frontend.
 Son lo eventos gestionados en el Frontend con la arquitectura basada en un Bus de eventos para su propagación y gestión.
 
-![Response.jpg](https://drive.google.com/uc?export=view&id=1G8QZ1GiUPf4P4Dsh07uWauyhxMFpP35o)
-
 Las partes mas relevantes son:
+
+### Bus de eventos.
+La clase [EventBus](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/EventBus.js) implementa un sistema de gestión de eventos personalizado para el Frontend, permitiendo la suscripción, emisión y eliminación de listeners para eventos específicos.
+
+### Recursos.
+
+#### Diagrama de secuencia.
+![Diagrama_Bus_De_Eventos.jpg](https://drive.google.com/uc?export=view&id=1G8QZ1GiUPf4P4Dsh07uWauyhxMFpP35o)
+
+#### Video demo.
+[Demo.](https://drive.google.com/file/d/17kSz_gLqk1wU8mgTyCLKkwn_avOQB40k/view?usp=drive_link)
+
+#### Emitir eventos.
+Se cuenta con el método `emit` para emitir un evento a todos los listeners registrados para ese evento específico.
+
+* Parametros:
+    * Evento: Instancia del evento que se quiere emitir. Debe ser una instancia de [BaseEvent](#baseevent) y su nombre debe estar definido en [FrontEventsEnabled](#fronteventsenabled).
+
+* Ejemplo de uso:
+```js
+// Emitir un evento
+EventBus.emit(new FrontEvents.LandingPage(new FrontEventsDTOS.Pages()));
+```
+
+#### Suscribirse a eventos.
+Se cuenta con el método `on` para registra un listener para un evento específico.
+
+* Parametros:
+    * Nombre del evento: Nombre del evento a escuchar y que se valida este definido en [FrontEventsEnabled](#fronteventsenabled).
+    * Callback: Función que se ejecutará cuando se emita el evento.
+* Retorno:
+    * Un callback que se puede utilizar para eliminar la suscripción al evento.
+
+* Ejemplo de uso:
+```js
+// Suscribirse a un evento
+const unsubscribe = EventBus.on('LandingPage', (evento, id) => {
+    // Lógica a ejecutar cuando se reciba el evento.
+});
+// Para de suscribirse del evento
+unsubscribe();
+```
+
+#### De suscribirse de eventos.
+Se cuenta con el método `off` para de suscribir un listener de un evento específico.
+
+* Parametros:
+    * ID: ID del listener que se quiere eliminar.
+* Ejemplo de uso:
+```js
+// De suscribirse de un evento
+EventBus.off(id);
+```
+
+### Inicialización y Empaquetado del Sistema de Eventos Frontend.
+El archivo [event-bus.js](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/event-bus.js) configura el sistema de eventos del Frontend, cargando dinámicamente módulos de eventos, DTOs y suscriptores, y exponiendo el bus de eventos globalmente. Además, su integración y empaquetado están gestionados por Webpack y Laravel Mix, como se define en [commons.mix.js](https://github.com/micasino/site/blob/master/webpack/commons.mix.js).
+
+#### FrontEvents
+Objeto global con todos los eventos cargados dinámicamente.
+
+Todos los archivos `.js` que estén en la raíz del folder `resources/assets/commons/js/event-bus/events` se registraran automáticamente como objetos instanciables dentro de `window.FrontEvents` quedando disponibles a nivel global del navegador y bajo el key definido en cada clase en el atributo estático `eventName`.
+
+##### Ejemplo de uso.
+```js
+
+new FrontEvents.LandingPage(new FrontEventsDTOS.Pages());
+
+```
+Creara una instancia del evento [LandingPage](#landingpage).
+
+#### FrontEventsEnabled
+Array global con los nombres de los eventos habilitados.
+
+Cada `eventName` de cada clase de [FrontEvents](#frontevents) se sumara en el arreglo `window.FrontEventsEnabled` quedando disponibles a nivel global del navegador para validar por el nombre si determinado evento esta disponible.
+
+#### FrontEventsDTOS
+Objeto global con los DTOs de eventos cargados dinámicamente.
+
+Todos los archivos `.js` que estén en la raíz del folder `resources/assets/commons/js/event-bus/dtos` se registraran automáticamente como objetos instanciables dentro de `window.FrontEventsDTOS` quedando disponibles a nivel global del navegador y bajo el key definido en cada clase en el atributo estático `dtoName`.
+
+##### Ejemplo de uso.
+```js
+
+new FrontEventsDTOS.Pages();
+
+```
+Creara una instancia del [PagesDTO](#pagesdto).
+
+#### FrontEventsSubscribers
+Objeto global con los suscriptores de eventos cargados dinámicamente.
+
+Todos los archivos `.js` que estén en la raíz del folder `resources/assets/commons/js/event-bus/subscribers` se registraran automáticamente como objetos instanciables dentro de `window.FrontEventsSubscribers` quedando disponibles a nivel global del navegador y bajo el key definido en cada clase en el atributo estático `subscriberName`.
+
+##### Ejemplo de uso.
+```js
+
+new FrontEventsSubscribers.GeniusSportsMedia();
+
+```
+Creara una instancia del subscriber [GeniusSportsMedia](#geniussportsmedia).
+
+#### EventBus
+Referencia global al [bus de eventos](#eventbus) bajo `window.EventBus`, permitiendo la suscripción y emisión de eventos desde cualquier parte de la aplicación.
 
 ### DTOS para eventos.
 Bajo el path `resources\assets\commons\js\event-bus\dtos` están ubicadas las clases que definen la data necesaria para despachar los eventos.
@@ -1126,101 +1227,6 @@ Clase que suscribe y envia los eventos a Google Analytics.
 ###### [EventMap](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/subscribers/GoogleAnalytics/EventMap.js)
 Arreglo de objetos que definen los eventos del Frontend que se quieren oír.
 
-### Bus de eventos.
-La clase [EventBus](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/EventBus.js) implementa un sistema de gestión de eventos personalizado para el Frontend, permitiendo la suscripción, emisión y eliminación de listeners para eventos específicos.
-
-#### Emitir eventos.
-Se cuenta con el método `emit` para emitir un evento a todos los listeners registrados para ese evento específico.
-
-* Parametros:
-    * Evento: Instancia del evento que se quiere emitir. Debe ser una instancia de [BaseEvent](#baseevent) y su nombre debe estar definido en [FrontEventsEnabled](#fronteventsenabled).
-
-* Ejemplo de uso:
-```js
-// Emitir un evento
-EventBus.emit(new FrontEvents.LandingPage(new FrontEventsDTOS.Pages()));
-```
-
-#### Suscribirse a eventos.
-Se cuenta con el método `on` para registra un listener para un evento específico.
-
-* Parametros:
-    * Nombre del evento: Nombre del evento a escuchar y que se valida este definido en [FrontEventsEnabled](#fronteventsenabled).
-    * Callback: Función que se ejecutará cuando se emita el evento.
-* Retorno:
-    * Un callback que se puede utilizar para eliminar la suscripción al evento.
-
-* Ejemplo de uso:
-```js
-// Suscribirse a un evento
-const unsubscribe = EventBus.on('LandingPage', (evento, id) => {
-    // Lógica a ejecutar cuando se reciba el evento.
-});
-// Para de suscribirse del evento
-unsubscribe();
-```
-
-#### De suscribirse de eventos.
-Se cuenta con el método `off` para de suscribir un listener de un evento específico.
-
-* Parametros:
-    * ID: ID del listener que se quiere eliminar.
-* Ejemplo de uso:
-```js
-// De suscribirse de un evento
-EventBus.off(id);
-```
-
-### Inicialización y Empaquetado del Sistema de Eventos Frontend.
-El archivo [event-bus.js](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/event-bus.js) configura el sistema de eventos del Frontend, cargando dinámicamente módulos de eventos, DTOs y suscriptores, y exponiendo el bus de eventos globalmente. Además, su integración y empaquetado están gestionados por Webpack y Laravel Mix, como se define en [commons.mix.js](https://github.com/micasino/site/blob/master/webpack/commons.mix.js).
-
-#### FrontEvents
-Objeto global con todos los eventos cargados dinámicamente.
-
-Todos los archivos `.js` que estén en la raíz del folder `resources/assets/commons/js/event-bus/events` se registraran automáticamente como objetos instanciables dentro de `window.FrontEvents` quedando disponibles a nivel global del navegador y bajo el key definido en cada clase en el atributo estático `eventName`.
-
-##### Ejemplo de uso:
-```js
-
-new FrontEvents.LandingPage(new FrontEventsDTOS.Pages());
-
-```
-Creara una instancia del evento [LandingPage](#landingpage).
-
-#### FrontEventsEnabled
-Array global con los nombres de los eventos habilitados.
-
-Cada `eventName` de cada clase de [FrontEvents](#frontevents) se sumara en el arreglo `window.FrontEventsEnabled` quedando disponibles a nivel global del navegador para validar por el nombre si determinado evento esta disponible.
-
-#### FrontEventsDTOS
-Objeto global con los DTOs de eventos cargados dinámicamente.
-
-Todos los archivos `.js` que estén en la raíz del folder `resources/assets/commons/js/event-bus/dtos` se registraran automáticamente como objetos instanciables dentro de `window.FrontEventsDTOS` quedando disponibles a nivel global del navegador y bajo el key definido en cada clase en el atributo estático `dtoName`.
-
-##### Ejemplo de uso:
-```js
-
-new FrontEventsDTOS.Pages();
-
-```
-Creara una instancia del [PagesDTO](#pagesdto).
-
-#### FrontEventsSubscribers
-Objeto global con los suscriptores de eventos cargados dinámicamente.
-
-Todos los archivos `.js` que estén en la raíz del folder `resources/assets/commons/js/event-bus/subscribers` se registraran automáticamente como objetos instanciables dentro de `window.FrontEventsSubscribers` quedando disponibles a nivel global del navegador y bajo el key definido en cada clase en el atributo estático `subscriberName`.
-
-##### Ejemplo de uso:
-```js
-
-new FrontEventsSubscribers.GeniusSportsMedia();
-
-```
-Creara una instancia del subscriber [GeniusSportsMedia](#geniussportsmedia).
-
-#### EventBus
-Referencia global al [bus de eventos](#eventbus) bajo `window.EventBus`, permitiendo la suscripción y emisión de eventos desde cualquier parte de la aplicación.
-
 ### Gestión de Eventos diferida.
 Se cuenta con una clase para almacenar y emitir eventos del Frontend que persiste temporalmente, utilizando `sessionStorage` como mecanismo de almacenamiento.
 
@@ -1236,7 +1242,7 @@ Utiliza `window.crypto.randomUUID()` si está disponible, o `uuidv4()` como alte
 * Parámetros:
     * Nombre del evento: Nombre del evento que se desea registrar.
     * Nombre del DTO: Nombre del DTO que se desea enviar con el evento.
-    * Datos: Objeto con los datos del DTO que se desea enviar con el evento. Debe ser un objeto y el orden de los datos debe ser el mismo que el de la clase DTO.
+    * Datos: Arreglo con los datos del DTO que se desea enviar con el evento. Debe ser un arreglo y el orden de los datos debe ser el mismo que el de la clase DTO.
 * Ejemplo de uso:
 ```js
 
@@ -1273,3 +1279,89 @@ PendingFrontEvents.emitAll();
 
 ```
 Esto emitirá todos los eventos pendientes.
+
+## Propagación de eventos del Backend al Frontend.
+Se diseño un mecanizmo para propagar eventos del Backend al Frontend.
+
+### Recursos.
+
+#### Diagrama de secuencia.
+![Propuesta-Propagacion_Eventos_Back.jpg](https://drive.google.com/uc?export=view&id=18S6VqjQ4PfIdDwzb_d43_Vp-PmWLbjiT)
+
+#### Video Arquitectura.
+[Explicacion Arquitectura.](https://drive.google.com/file/d/1WXivW3cqIpI7Q6GyZ_xHstH8J84ZEmOd/view?usp=drive_link)
+
+#### Video demo.
+[Demo Arquitectura.](https://drive.google.com/file/d/1O0zLUR1S981aUTKTQiYURLv8nzz304JT/view?usp=drive_link)
+
+Las partes mas relevantes son:
+
+### Configuración de propagación.
+Se cuenta con una configuración bajo el flujo de configuraciones de la aplicación para activar o desactivar la propagación de eventos del Backend al Frontend, esta se usa en el flujo para validar si se deben realizar las acciones necesarias o no. La key de la configuración es `propagation_back_end_events` y la valor es `true` o `false`.
+
+### Guardar eventos en BD.
+Tenemos el [FrontEventSubscriber](#fronteventsubscriber) que se encarga de suscribir y guardar los eventos en BD relacionando el usuario  y la data de cada evento.
+
+Este valida que la configuración de propagación de eventos del Backend al Frontend este activada para poder guardar los eventos en BD.
+
+#### Modelo [FrontEvent](https://github.com/micasino/site/blob/master/app/Services/FrontEvent/FrontEvent.php)
+En BD se guardan los eventos en el tabla `front_events` y se genero el modelo `FrontEvent` para gestionar la interacción con dicha tabla.
+
+##### Campos Modelo.
+* `user_id`: Identificador único del usuario que emitió el evento.
+* `event_name`: Nombre del evento emitido tomado del metodo `eventName` de cada clase de evento.
+* `data`: Datos del evento emitido tomados de la clase de eventos.
+
+### Tomar los eventos en BD en cada carga de página.
+Tenemos un `ViewComposer` [FrontEventComposer](https://github.com/micasino/site/blob/master/app/View/Composers/FrontEventComposer.php) que se encarga:
+
+* Ejecutarse solo cuando se carga la página, osea cuando se cargue el balde [template](https://github.com/micasino/site/blob/master/resources/views/template.blade.php).
+* Validar si el usuario está autenticado y si la configuración de propagación de eventos del Backend al Frontend está activada.
+* Obtener los eventos del usuario usando bloqueo atomico para evitar duplicados en peticiones simultaneas y luego pasar esa data a la vista.
+    * Los pasa a la vista bajo el key `events_front`.
+* Eliminar los eventos una vez obtenidos para evitar duplicados en futuras cargas de página.
+
+### Enviar los eventos al Frontend.
+
+#### Blade [backend-events](https://github.com/micasino/site/blob/master/resources/views/scripts/external/backend-events.blade.php)
+Tenemos el blade que se encarga de validar si el arreglo `$events_front` cuenta datos y en incluir el script javascript [BackendEvents](#backendevents) necesario para procesar y propagar los eventos en el Frontend.
+
+
+#### [BackendEvents](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/backend-events/BackendEvents.js)
+Esta clase se encarga de recibir el arreglo de eventos y procesarlos para propagarlos al Frontend.
+
+##### Emitir eventos.
+Se cuenta con el método `bindEvents` para emitir un evento en el Bus de eventos.
+
+* Recorre el arreglo de eventos recibidos del back.
+* Valida que el evento este mapeado en el arreglo [EventMap](#eventmap).
+* Emite el evento en el [EventBus](#eventbus).
+
+> :warning: Cada iteracion de evento se encuentra encapsulada en un bloque try-catch para manejar cualquier error que pueda ocurrir durante la emisión de los eventos y evitar que el proceso se detenga.
+
+##### [EventMap](https://github.com/micasino/site/blob/master/resources/assets/commons/js/event-bus/backend-events/EventMap.js)
+Arreglo de objetos que definen el mapeo entre los eventos del Backend que se quieren propagar y sus correspondientes clases de eventos y DTOs del Frontend.
+
+###### key
+Es el nombre del evento emitido en el Backend. Por ejemplo: `user_registration`.
+
+###### event
+Es la instancia de la clase de evento que se quiere emitir, tomados del arreglo [FrontEvents](#frontevents). Por ejemplo: `FrontEvents.RegisterSuccess`.
+
+###### dto
+Es la instancia de la clase de DTO que se quiere emitir junto con el evento, tomados del arreglo [FrontEventsDTOS](#fronteventsdtos). Por ejemplo: `FrontEventsDTOS.RegisterSuccess`.
+
+###### args
+Es una función que recibe los datos del evento del back y devuelve un arreglo que debe coincidir con los requeridos por el [dto](#dto) y el orden que este los requiere.
+
+##### Eventos.
+
+* [UserRegistrationEvent](#userregistrationevent) emite [RegisterSuccess](#registersuccess).
+* [UserLoginEvent](#userloginevent) emite [LoginSuccess](#loginsuccess).
+* [UserFirstDepositEvent](#userfirstdepositevent) emite [UserFirstDeposit](#userfirstdeposit).
+* [DepositEvent](#depositevent) emite [PaymentMethodsDeposit](#paymentmethodsdeposit).
+* [CasinoBetEvent](#casinobetevent) emite [CasinoBet](#casinobet).
+* [LiveCasinoBetEvent](#livecasinobetevent) emite [LiveCasinoBet](#livecasinobet).
+* [RacebookBetEvent](#racebookbetevent) emite [RacebookBet](#racebookbet).
+* [SportsbookBetEvent](#sportsbookbetevent) emite [SportsbookBet](#sportsbookbet).
+* [UserAutoLockEvent](#userautolockevent) emite [AutoLock](#autolock).
